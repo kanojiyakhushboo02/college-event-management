@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Teacher Authentication</title>
+  <link rel="stylesheet" href="style.css">
+  <script>console.log("Auth page loaded");
+</script>
+</head>
+
+<body>
+
+<div class="auth-box">
+  <h2 id="formTitle">Teacher Login</h2>
+
+  <input id="email" type="email" placeholder="Email">
+  <input id="password" type="password" placeholder="Password">
+
+  <button onclick="handleAuth()">Login</button>
+
+<div class="switch" onclick="toggleMode()">
+  New teacher? Sign up
+</div>
+
+</div>
+
+<!-- ✅ SINGLE MODULE SCRIPT -->
+<script type="module">
+  console.log("Auth page loaded");
+
+  import { auth } from "./firebase/firebase.js";
+  import {
+    createUserWithEmailAndPassword,
+    signInWithEmailAndPassword
+  } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+
+  let mode = "login";
+
+  window.toggleMode = function () {
+    mode = mode === "login" ? "signup" : "login";
+
+    document.getElementById("formTitle").innerText =
+      mode === "login" ? "Teacher Login" : "Teacher Sign Up";
+
+    document.querySelector("button").innerText =
+      mode === "login" ? "Login" : "Sign Up";
+
+    document.querySelector(".switch").innerText =
+      mode === "login"
+        ? "New teacher? Sign up"
+        : "Already registered? Login";
+  };
+
+  window.handleAuth = function () {
+    const email = document.getElementById("email").value;
+    const password = document.getElementById("password").value;
+
+    if (!email || !password) {
+      alert("Please fill all fields");
+      return;
+    }
+
+    if (mode === "signup") {
+      createUserWithEmailAndPassword(auth, email, password)
+        .then(() => {
+          alert("Signup successful! Please login.");
+          toggleMode();
+        })
+        .catch(err => alert(err.message));
+    } else {
+      signInWithEmailAndPassword(auth, email, password)
+        .then(() => {
+          window.location.href = "teacher-dashboard.html";
+        })
+        .catch(err => alert(err.message));
+    }
+  };
+</script>
+
+
+</body>
+</html>

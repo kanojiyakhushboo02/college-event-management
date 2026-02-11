@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Teacher Dashboard</title>
+  <!-- <link rel="stylesheet" href="style.css"> -->
+  <link rel="stylesheet" href="teacher-dashboard.css">
+</head>
+
+<script type="module">
+  import { auth } from "./firebase/firebase.js";
+  import { onAuthStateChanged, signOut } 
+    from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+
+  onAuthStateChanged(auth, (user) => {
+    if (!user) {
+      window.location.href = "auth.html";
+    }
+  });
+
+  window.logout = function () {
+    signOut(auth).then(() => {
+      window.location.href = "index.html";
+    });
+  };
+</script>
+
+
+<body>
+
+<!-- ===== COLLEGE HEADER SECTION ===== -->
+<div class="college-header">
+
+  <!-- LEFT SIDE -->
+  <div class="college-header-left">
+    <img src="logo.jpg" alt="College Logo" class="college-logo">
+
+    <div class="college-title">
+      <p class="trust-name">JANSEVA SAMITI SANCHALIT</p>
+
+      <h1>
+        SHRI. M. D. SHAH MAHILA COLLEGE OF ARTS & COMMERCE
+      </h1>
+
+      <p class="hindi-name">
+        श्री. एम. डी. शाह महिला महाविद्यालय कला आणि वाणिज्य
+      </p>
+
+      <p class="autonomous">An Autonomous Institution</p>
+
+      <p class="affiliation">
+        Recognised under Section 2(f) & 12(B) of UGC,  
+        Affiliated to S.N.D.T. Women's University, Mumbai
+      </p>
+
+      <p class="accreditation">
+        <strong>Accredited ‘A’ Grade</strong> with CGPA 3.04 (4th Cycle) by NAAC  
+        <br>
+        IMC RBNQA – Performance Excellence Trophy
+      </p>
+    </div>
+  </div>
+
+  <!-- RIGHT SIDE -->
+  <div class="college-header-right">
+    <p>ISO 21001 : 2018 – Educational Organisation</p>
+    <p>ISO 50001 : 2018 – Energy Management System</p>
+    <p>ISO 14001 : 2015 – Environmental Management System</p>
+  </div>
+
+</div>
+
+
+<header class="header">
+  <h1 class="main-title">Teacher Dashboard</h1>
+<button class="login-btn" onclick="logout()">Logout</button>
+
+</header>
+
+<main class="container">
+  <h2>Welcome Teacher</h2>
+
+  <!-- ADD BUTTONS -->
+  <div style="margin-top:20px; display:flex; gap:15px;">
+    <button class="login-btn" onclick="goToAddActivity()">
+      + Add New Activity
+    </button>
+
+    <button class="login-btn" onclick="goToAddEvent()">
+      + Add New Event
+    </button>
+  </div>
+
+  <!-- DASHBOARD CARDS -->
+  <h2 style="margin-top:40px;">Dashboard Overview</h2>
+
+  <div class="dashboard-cards">
+
+    <!-- ACTIVITY CARD -->
+    <div class="dash-card">
+      <h3>Activities</h3>
+      <p>View submitted activity reports</p>
+      <button onclick="goToActivityList()">See More</button>
+    </div>
+
+    <!-- EVENT CARD -->
+    <div class="dash-card">
+      <h3>Events</h3>
+      <p>View upcoming and conducted events</p>
+      <button onclick="goToEventList()">See More</button>
+    </div>
+
+  </div>
+
+</main>
+
+<!-- ===== CONTACT SECTION (COLLEGE STYLE) ===== -->
+<section id="contact" class="contact-section">
+  <div class="contact-container">
+
+    <div class="contact-box">
+      <h3>Shri M. D. Shah Mahila College</h3>
+      <p>
+        Academic & Cultural Events Portal<br>
+        Empowering women through education and innovation.
+      </p>
+    </div>
+
+    <div class="contact-box">
+      <h4>Important Links</h4>
+      <ul>
+        <li><a href="#">UGC</a></li>
+        <li><a href="#">SNDT University</a></li>
+        <li><a href="#">National Scholarship Portal</a></li>
+        <li><a href="#">Anti Ragging</a></li>
+      </ul>
+    </div>
+
+    <div class="contact-box">
+      <h4>Contact Details</h4>
+      <p>📞 +91 22 63139000</p>
+      <p>✉️ info@mdsmc.ac.in</p>
+      <p>📍 Malad (West), Mumbai – 400064</p>
+    </div>
+
+    <div class="contact-box">
+      <h4>Office Timings</h4>
+      <p>Monday – Friday</p>
+      <p>10:00 AM – 5:00 PM</p>
+    </div>
+
+  </div>
+</section>
+
+<footer class="footer">
+  <p>© 2026 Shri M. D. Shah Mahila College of Arts & Commerce. All rights reserved.</p>
+</footer>
+
+<!-- BACK BUTTON -->
+<button id="backBtn" title="Go Back">⬅</button>
+
+<script>
+
+
+function goToAddActivity() {
+  window.location.href = "activity_form.html";
+}
+
+function goToAddEvent() {
+  window.location.href = "event_form.html";
+}
+
+/* CARD NAVIGATION */
+function goToActivityList() {
+  window.location.href = "activity_list.html";
+}
+
+function goToEventList() {
+  window.location.href = "event_list.html";
+}
+
+/* BACK BUTTON */
+document.getElementById("backBtn").addEventListener("click", () => {
+  window.location.href = "index.html"; // Principal dashboard
+});
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Event Details</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+  <h1 class="main-title">Event Details</h1>
+</header>
+
+<main class="container" id="event-details"></main>
+
+<script src="data.js"></script>
+<script>
+  const eventId = localStorage.getItem("eventId");
+  const event = events.find(e => e.id == eventId);
+
+  if (!event) {
+    document.getElementById("event-details").innerHTML =
+      "<p><b>Event not found.</b></p>";
+    throw new Error("Event not found");
+  }
+
+  let html = `
+    <h2 class="event-title">${event.name}</h2>
+
+    <table class="event-table">
+      <tr>
+        <th>Department</th>
+        <td>${event.department}</td>
+      </tr>
+      <tr>
+        <th>Event Type</th>
+        <td>${event.type}</td>
+      </tr>
+      <tr>
+        <th>Date</th>
+        <td>${event.date}</td>
+      </tr>
+      <tr>
+        <th>Status</th>
+        <td>
+          <span class="badge ${event.status}">
+            ${event.status.toUpperCase()}
+          </span>
+        </td>
+      </tr>
+      <tr>
+        <th>Description</th>
+        <td>${event.description}</td>
+      </tr>
+    </table>
+  `;
+
+  /* ===== SUB EVENTS TABLE ===== */
+  if (event.status !== "upcoming" && event.subEvents?.length) {
+    html += `
+      <h3>Sub Events</h3>
+      <table class="subevent-table">
+        <tr>
+          <th>Sr No</th>
+          <th>Sub Event Name</th>
+        </tr>
+    `;
+
+    event.subEvents.forEach((se, i) => {
+      html += `
+        <tr>
+          <td>${i + 1}</td>
+          <td>${se}</td>
+        </tr>
+      `;
+    });
+
+    html += "</table>";
+  } else {
+    html += `
+      <p><em>Sub-event details will be available once the event starts.</em></p>
+    `;
+  }
+
+  document.getElementById("event-details").innerHTML = html;
+</script>
+
+
+
+
+</body>
+</html>

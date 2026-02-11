@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>College Events Portal</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+<!-- COLLEGE LOGO SECTION -->
+<!-- ===== COLLEGE HEADER SECTION ===== -->
+<div class="college-header">
+
+  <div class="college-header-left">
+    <img src="logo.jpg" alt="College Logo" class="college-logo">
+
+    <div class="college-title">
+      <p class="trust-name">JANSEVA SAMITI SANCHALIT</p>
+
+      <h1>
+        SHRI. M. D. SHAH MAHILA COLLEGE OF ARTS & COMMERCE
+      </h1>
+
+      <p class="hindi-name">
+        श्री. एम. डी. शाह महिला महाविद्यालय कला आणि वाणिज्य
+      </p>
+
+      <p class="autonomous">
+        An Autonomous Institution
+      </p>
+
+      <p class="affiliation">
+        Recognised under Section 2(f) & 12(B) of UGC,  
+        Affiliated to S.N.D.T. Women's University, Mumbai
+      </p>
+
+      <p class="accreditation">
+        <strong>Accredited ‘A’ Grade</strong> with CGPA 3.04 (4th Cycle) by NAAC  
+        <br>
+        IMC RBNQA – Performance Excellence Trophy
+      </p>
+    </div>
+  </div>
+
+  <div class="college-header-right">
+    <p>ISO 21001 : 2018 – Educational Organisation</p>
+    <p>ISO 50001 : 2018 – Energy Management System</p>
+    <p>ISO 14001 : 2015 – Environmental Management System</p>
+  </div>
+
+</div>
+
+
+<header class="header">
+  <div class="nav-left">
+    <h1 class="logo">Academic & Cultural Events Portal</h1>
+  </div>
+
+  <nav class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="#about">About Us</a>
+    <a href="#events">Events</a>
+    <a href="#" id="authLink">SignUp / Login</a>
+  </nav>
+</header>
+
+<!-- IMAGE SLIDER -->
+<div class="slider">
+  <div class="slides">
+    <img src="clg.jpg">
+    <img src="event1.jpg">
+    <img src="event2.jpg">
+  </div>
+</div>
+
+<main class="container">
+
+<section id="about" class="container">
+  <h2>WELCOME TO M. D. Shah Mahila College</h2><br>
+  <p>
+Shri. M. D. Shah Mahila College is an evolving institution 
+offering women's education to the largest number of girl students 
+in the entire western suburbs of Mumbai. It is affiliated to SNDT Women's University and patronized by the Janseva Samiti. The College is conveniently located at Malad (West) on B. J. Patel Road which is at a walkable distance from the closest station 'Malad' on the Western Railways.  </p>
+</section>
+
+<section class="container">
+  <h2>Event Highlights</h2>
+  <div class="highlight-wrapper">
+    <div class="highlight-track" id="eventHighlights"></div>
+  </div>
+</section>
+
+<section id="events" class="container">
+  <h2 style="margin-bottom:20px;">Events</h2>
+
+  <div class="status-row">
+
+    <div class="status-card upcoming-card">
+      <span class="status-badge upcoming">UPCOMING</span>
+      <h3>Upcoming Events</h3>
+      <button onclick="goToStatus('upcoming')">See More</button>
+    </div>
+
+    <div class="status-card ongoing-card blink">
+      <span class="status-badge ongoing">ONGOING</span>
+      <h3>Ongoing Events</h3>
+      <button onclick="goToStatus('ongoing')">See More</button>
+    </div>
+
+    <div class="status-card completed-card">
+      <span class="status-badge completed">COMPLETED</span>
+      <h3>Completed Events</h3>
+      <button onclick="goToStatus('completed')">See More</button>
+    </div>
+
+  </div>
+</section>
+
+</main>
+
+
+<!-- ===== CONTACT SECTION (COLLEGE STYLE) ===== -->
+<section id="contact" class="contact-section">
+  <div class="contact-container">
+
+    <div class="contact-box">
+      <h3>Shri M. D. Shah Mahila College</h3>
+      <p>
+        Academic & Cultural Events Portal<br>
+        Empowering women through education and innovation.
+      </p>
+    </div>
+
+    <div class="contact-box">
+      <h4>Important Links</h4>
+      <ul>
+        <li><a href="#">UGC</a></li>
+        <li><a href="#">SNDT University</a></li>
+        <li><a href="#">National Scholarship Portal</a></li>
+        <li><a href="#">Anti Ragging</a></li>
+      </ul>
+    </div>
+
+    <div class="contact-box">
+      <h4>Contact Details</h4>
+      <p>📞 +91 22 63139000</p>
+      <p>✉️ info@mdsmc.ac.in</p>
+      <p>📍 Malad (West), Mumbai – 400064</p>
+    </div>
+
+    <div class="contact-box">
+      <h4>Office Timings</h4>
+      <p>Monday – Friday</p>
+      <p>10:00 AM – 5:00 PM</p>
+    </div>
+
+  </div>
+</section>
+
+<footer class="footer">
+  <p>© 2026 Shri M. D. Shah Mahila College of Arts & Commerce. All rights reserved.</p>
+</footer>
+<!-- 🔥 AUTH SCRIPT -->
+<script type="module">
+import { auth } from "./firebase/firebase.js";
+import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+
+const authLink = document.getElementById("authLink");
+
+window.handleAuthClick = function () {
+  window.location.href = "auth.html";
+};
+
+onAuthStateChanged(auth, (user) => {
+  if (user) {
+    authLink.textContent = "Logged In";
+    authLink.onclick = () => {
+      window.location.href = "teacher-dashboard.html";
+    };
+  } else {
+    authLink.textContent = "SignUp / Login";
+    authLink.onclick = handleAuthClick;
+  }
+});
+
+window.goToStatus = function (status) {
+  window.location.href = `events.html?status=${status}`;
+};
+</script>
+
+<!-- 🔥 FIRESTORE EVENTS -->
+<script type="module">
+import { db } from "./firebase/firebase.js";
+import { collection, onSnapshot, query, orderBy }
+  from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+const container = document.getElementById("eventHighlights");
+const today = new Date().toISOString().split("T")[0];
+
+const q = query(collection(db, "events"), orderBy("date"));
+
+onSnapshot(q, (snapshot) => {
+  container.innerHTML = "";
+
+  let hasVisibleEvent = false; // 🔥 IMPORTANT FLAG
+
+  snapshot.forEach(doc => {
+    const event = doc.data();
+
+    if (!event.date || !event.name) return;
+
+    let status = "";
+    if (event.date > today) status = "Upcoming";
+    else if (event.date === today) status = "Ongoing";
+    else status = "Completed";
+
+    // ❌ skip completed
+    if (status === "Completed") return;
+
+    hasVisibleEvent = true; // ✅ at least one event exists
+
+    const card = document.createElement("div");
+    card.className = "highlight-card";
+
+    card.innerHTML = `
+      <h4>${event.name}</h4>
+      <p>${new Date(event.date).toDateString()}</p>
+      <span class="badge ${status.toLowerCase()}">${status}</span>
+    `;
+
+    container.appendChild(card);
+  });
+
+  // 🔥 SHOW "NO EVENTS" CARD IF NOTHING WAS ADDED
+  if (!hasVisibleEvent) {
+    container.innerHTML = `
+      <div class="highlight-card no-event">
+        <h4>No Upcoming or Ongoing Events</h4>
+        <p>Please check back later for updates</p>
+      </div>
+    `;
+    return;
+  }
+
+  // smooth auto scroll
+const wrapper = document.querySelector(".highlight-wrapper");
+const track = document.querySelector(".highlight-track");
+
+let speed = 0.5; // smooth speed
+let scrollPos = 0;
+
+function startAutoScroll() {
+  if (!wrapper || !track || track.children.length === 0) return;
+
+  // 🔥 duplicate ONCE before scrolling
+  if (!track.dataset.duplicated) {
+    track.innerHTML += track.innerHTML;
+    track.dataset.duplicated = "true";
+  }
+
+  function scroll() {
+    scrollPos += speed;
+    wrapper.scrollLeft = scrollPos;
+
+    // 🔁 seamless reset
+    if (scrollPos >= track.scrollWidth / 2) {
+      scrollPos = 0;
+      wrapper.scrollLeft = 0;
+    }
+
+    requestAnimationFrame(scroll);
+  }
+
+  scroll();
+}
+
+window.addEventListener("load", startAutoScroll);
+
+});
+
+</script>
+
+</body>
+</html>

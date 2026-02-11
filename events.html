@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Events</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+  <h1 class="main-title">Events</h1>
+</header>
+
+<main class="container">
+  <h2 id="page-title"></h2>
+
+  <table class="event-table" id="events-table" border="1">
+    <thead>
+      <tr>
+        <th>Sr No</th>
+        <th>Event Name</th>
+        <th>Department</th>
+        <th>Date</th>
+        <th>Status</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+
+      <tbody>
+  <tr>
+    <td>1</td>
+    <td><b>Tech Seminar</b></td>
+    <td>Computer Science</td>
+    <td>05-02-2026</td>
+    <td>
+      <span class="badge ongoing">ONGOING</span>
+    </td>
+    <td>
+      <button class="view-btn">View</button>
+    </td>
+  </tr>
+</tbody>
+
+  </table>
+</main>
+ <!-- Back Button -->
+<button id="backBtn" title="Go Back">⬅</button>
+
+
+
+<script type="module">
+import { db } from "./firebase/firebase.js";
+import {
+  collection,
+  query,
+  orderBy,
+  onSnapshot
+} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+const params = new URLSearchParams(window.location.search);
+const statusParam = params.get("status"); // upcoming | ongoing | completed
+
+document.getElementById("page-title").innerText =
+  statusParam.charAt(0).toUpperCase() + statusParam.slice(1) + " Events";
+
+const tbody = document.querySelector("#events-table tbody");
+tbody.innerHTML = "";
+
+const today = new Date().toISOString().split("T")[0];
+
+const q = query(collection(db, "events"), orderBy("date"));
+
+onSnapshot(q, (snapshot) => {
+  tbody.innerHTML = "";
+
+  let count = 0;
+
+  snapshot.forEach((doc, index) => {
+    const e = doc.data();
+
+    // 🔹 AUTO STATUS CALCULATION
+    let status = "";
+    if (e.date > today) status = "upcoming";
+    else if (e.date === today) status = "ongoing";
+    else status = "completed";
+
+    if (status !== statusParam) return;
+
+    count++;
+
+    tbody.innerHTML += `
+      <tr>
+        <td>${count}</td>
+        <td><b>${e.name}</b></td>
+        <td>${e.department}</td>
+        <td>${e.date}</td>
+        <td>
+          <span class="badge ${status}">
+            ${status.toUpperCase()}
+          </span>
+        </td>
+        <td>
+          <button class="view-btn"
+            onclick="openEvent('${doc.id}')">
+            View
+          </button>
+        </td>
+      </tr>
+    `;
+  });
+
+  if (count === 0) {
+    tbody.innerHTML = `
+      <tr>
+        <td colspan="6" style="text-align:center;">
+          No ${statusParam} events found.
+        </td>
+      </tr>
+    `;
+  }
+});
+
+// expose function globally
+window.openEvent = function (id) {
+  localStorage.setItem("eventId", id);
+  window.location.href = "event-details.html";
+};
+
+// back button
+document.getElementById("backBtn").addEventListener("click", () => {
+  window.history.back();
+});
+
+
+  // bakcbtn
+document.getElementById("backBtn").addEventListener("click", () => {
+  window.history.back();
+});
+
+</script>
+
+</body>
+</html>

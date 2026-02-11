@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Add / Edit Event</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<!-- 🔐 AUTH CHECK -->
+<script type="module">
+  import { auth } from "./firebase/firebase.js";
+  import { onAuthStateChanged } 
+    from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+
+  onAuthStateChanged(auth, (user) => {
+    if (!user) {
+      window.location.href = "auth.html";
+    }
+  });
+</script>
+
+<body>
+
+<header class="header">
+  <h1 class="main-title" id="formTitle">Add New Event</h1>
+</header>
+
+<main class="container">
+  <form id="eventForm" class="form-card">
+
+    <label>Event Name</label>
+    <input type="text" id="eventName" required>
+
+    <label>Activity Number</label>
+    <input type="text" id="activityNumber" required>
+
+    <label>Department</label>
+    <select id="department" required>
+      <option value="">Select Department</option>
+      <option>Computer Science</option>
+      <option>IT</option>
+      <option>Mechanical</option>
+      <option>Civil</option>
+      <option>Electronics</option>
+    </select>
+
+    <label>Event Type</label>
+    <select id="eventType" required>
+      <option value="">Select Event Type</option>
+      <option>Workshop</option>
+      <option>Seminar</option>
+      <option>Conference</option>
+      <option>Cultural</option>
+      <option>Sports</option>
+    </select>
+
+    <label>Event Date</label>
+    <input type="date" id="eventDate" required>
+
+    <label>Venue</label>
+    <input type="text" id="venue" required>
+
+    <label>Coordinator</label>
+    <input type="text" id="coordinator" required>
+
+    <label>Description</label>
+    <textarea id="description" required></textarea>
+
+    <label>Sub Events (Optional)</label>
+    <textarea id="subEvents"></textarea>
+
+    <button type="submit" class="login-btn">Save Event</button>
+  </form>
+</main>
+
+<!-- 🔥 FIRESTORE LOGIC -->
+<script type="module">
+import { db, auth } from "./firebase/firebase.js";
+import {
+  collection,
+  addDoc,
+  doc,
+  getDoc,
+  updateDoc,
+  serverTimestamp
+} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+const eventId = localStorage.getItem("eventId");
+const formTitle = document.getElementById("formTitle");
+
+/* 🟡 EDIT MODE: LOAD DATA */
+if (eventId) {
+  formTitle.innerText = "Edit Event";
+
+  const ref = doc(db, "events", eventId);
+  const snap = await getDoc(ref);
+
+  if (snap.exists()) {
+    const e = snap.data();
+
+    document.getElementById("eventName").value = e.name;
+    document.getElementById("activityNumber").value = e.activityNumber;
+    document.getElementById("department").value = e.department;
+    document.getElementById("eventType").value = e.eventType;
+    document.getElementById("eventDate").value = e.date;
+    document.getElementById("venue").value = e.venue;
+    document.getElementById("coordinator").value = e.coordinator;
+    document.getElementById("description").value = e.description;
+    document.getElementById("subEvents").value = e.subEvents || "";
+  }
+}
+
+/* 💾 SAVE / UPDATE */
+document.getElementById("eventForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  const user = auth.currentUser;
+  if (!user) return alert("Not logged in");
+
+  const eventData = {
+  name: document.getElementById("eventName").value,
+  activityNumber: document.getElementById("activityNumber").value,
+  department: document.getElementById("department").value,
+  eventType: document.getElementById("eventType").value,
+  date: document.getElementById("eventDate").value,
+  venue: document.getElementById("venue").value,
+  coordinator: document.getElementById("coordinator").value,
+  description: document.getElementById("description").value,
+  subEvents: document.getElementById("subEvents").value,
+
+  teacherId: user.uid,
+  createdAt: serverTimestamp()
+};
+
+
+  try {
+    if (eventId) {
+      // ✏️ UPDATE
+      await updateDoc(doc(db, "events", eventId), eventData);
+      localStorage.removeItem("eventId");
+      alert("Event updated successfully!");
+    } else {
+      // ➕ ADD
+      await addDoc(collection(db, "events"), {
+        ...eventData,
+        createdAt: serverTimestamp()
+      });
+      alert("Event added successfully!");
+    }
+
+    window.location.href = "event_list.html";
+  } catch (err) {
+    alert(err.message);
+  }
+});
+</script>
+
+</body>
+</html>

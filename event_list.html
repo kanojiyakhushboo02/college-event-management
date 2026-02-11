@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Event List</title>
+<link rel="stylesheet" href="style.css" />
+<style>
+/* ===== GENERAL ===== */
+body {
+  font-family: Arial, sans-serif;
+  background: #f8fafc;
+  margin: 0;
+}
+
+.header {
+  background: #1f3a8a;
+  padding: 15px;
+  color: #fff;
+}
+
+.main-title {
+  margin: 0;
+  text-align: center;
+}
+
+.container {
+  padding: 20px;
+}
+
+/* ===== TABLE ===== */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+th {
+  padding: 12px;
+  text-align: left;
+}
+
+td {
+  padding: 12px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+tbody tr {
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+tbody tr:hover {
+  background: #f1f5f9;
+  transform: scale(1.003);
+}
+
+/* ===== STATUS BADGES ===== */
+.badge {
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  display: inline-block;
+  animation: fadeInScale 0.4s ease;
+}
+
+.badge.upcoming {
+  background: linear-gradient(135deg, #fde68a, #fbbf24);
+  color: #78350f;
+}
+
+.badge.ongoing {
+  background: linear-gradient(135deg, #bbf7d0, #4ade80);
+  color: #14532d;
+  animation: pulse 1.6s infinite;
+}
+
+.badge.completed {
+  background: #e5e7eb;
+  color: #374151;
+}
+
+/* ===== BUTTONS ===== */
+td button {
+  padding: 6px 14px;
+  margin: 3px;
+  border-radius: 8px;
+  border: none;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+/* View */
+td button:nth-child(1) {
+  background: #2563eb;
+  color: #fff;
+}
+td button:nth-child(1):hover {
+  background: #1d4ed8;
+  transform: translateY(-2px);
+}
+
+/* Edit */
+td button:nth-child(2) {
+  background: #f59e0b;
+  color: #fff;
+}
+td button:nth-child(2):hover {
+  background: #d97706;
+  transform: translateY(-2px);
+}
+
+/* Delete */
+td button:nth-child(3) {
+  background: #ef4444;
+  color: #fff;
+}
+td button:nth-child(3):hover {
+  background: #dc2626;
+  transform: scale(1.05);
+}
+
+/* ===== EMPTY STATE ===== */
+.empty-state {
+  padding: 20px;
+  text-align: center;
+  font-style: italic;
+  color: #6b7280;
+}
+
+/* ===== BACK BUTTON ===== */
+#backBtn {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: #1f3a8a;
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  width: 45px;
+  height: 45px;
+  font-size: 18px;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+#backBtn:hover {
+  transform: scale(1.1);
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeInScale {
+  from { opacity: 0; transform: scale(0.85); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes pulse {
+  0% { box-shadow: 0 0 6px rgba(34,197,94,0.5); }
+  50% { box-shadow: 0 0 14px rgba(34,197,94,0.9); }
+  100% { box-shadow: 0 0 6px rgba(34,197,94,0.5); }
+}
+
+</style>
+</head>
+
+<body>
+  
+<!-- COLLEGE LOGO SECTION -->
+<!-- ===== COLLEGE HEADER SECTION ===== -->
+<div class="college-header">
+
+  <div class="college-header-left">
+    <img src="logo.jpg" alt="College Logo" class="college-logo">
+
+    <div class="college-title">
+      <p class="trust-name">JANSEVA SAMITI SANCHALIT</p>
+
+      <h1>
+        SHRI. M. D. SHAH MAHILA COLLEGE OF ARTS & COMMERCE
+      </h1>
+
+      <p class="hindi-name">
+        श्री. एम. डी. शाह महिला महाविद्यालय कला आणि वाणिज्य
+      </p>
+
+      <p class="autonomous">
+        An Autonomous Institution
+      </p>
+
+      <p class="affiliation">
+        Recognised under Section 2(f) & 12(B) of UGC,  
+        Affiliated to S.N.D.T. Women's University, Mumbai
+      </p>
+
+      <p class="accreditation">
+        <strong>Accredited ‘A’ Grade</strong> with CGPA 3.04 (4th Cycle) by NAAC  
+        <br>
+        IMC RBNQA – Performance Excellence Trophy
+      </p>
+    </div>
+  </div>
+</div>
+
+
+<header class="header">
+  <h1 class="main-title">Event List</h1>
+</header>
+
+<main class="container">
+  <table>
+    <thead>
+      <tr style="background:#1f3a8a;color:#fff;">
+        <th>Event Details</th>
+        <th>Department</th>
+        <th>Date</th>
+        <th>Status</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody id="eventRows"></tbody>
+  </table>
+</main>
+
+<!-- ===== CONTACT SECTION (COLLEGE STYLE) ===== -->
+<section id="contact" class="contact-section">
+  <div class="contact-container">
+
+    <div class="contact-box">
+      <h3>Shri M. D. Shah Mahila College</h3>
+      <p>
+        Academic & Cultural Events Portal<br>
+        Empowering women through education and innovation.
+      </p>
+    </div>
+
+    <div class="contact-box">
+      <h4>Important Links</h4>
+      <ul>
+        <li><a href="#">UGC</a></li>
+        <li><a href="#">SNDT University</a></li>
+        <li><a href="#">National Scholarship Portal</a></li>
+        <li><a href="#">Anti Ragging</a></li>
+      </ul>
+    </div>
+
+    <div class="contact-box">
+      <h4>Contact Details</h4>
+      <p>📞 +91 22 63139000</p>
+      <p>✉️ info@mdsmc.ac.in</p>
+      <p>📍 Malad (West), Mumbai – 400064</p>
+    </div>
+
+    <div class="contact-box">
+      <h4>Office Timings</h4>
+      <p>Monday – Friday</p>
+      <p>10:00 AM – 5:00 PM</p>
+    </div>
+
+  </div>
+</section>
+
+<footer class="footer">
+  <p>© 2026 Shri M. D. Shah Mahila College of Arts & Commerce. All rights reserved.</p>
+</footer>
+
+<button id="backBtn">⬅</button>
+
+<script type="module">
+import { db, auth } from "./firebase/firebase.js";
+import {
+  collection,
+  query,
+  where,
+  deleteDoc,
+  doc,
+  onSnapshot
+} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+import { onAuthStateChanged }
+from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+
+const rows = document.getElementById("eventRows");
+
+/* 🔐 AUTH CHECK */
+onAuthStateChanged(auth, (user) => {
+  if (!user) {
+    window.location.href = "auth.html";
+  } else {
+    loadEvents(user.uid);
+  }
+});
+
+/* 📥 REAL-TIME LOAD EVENTS */
+function loadEvents(uid) {
+  const q = query(
+    collection(db, "events"),
+    where("teacherId", "==", uid)
+  );
+
+  onSnapshot(q, (snapshot) => {
+    rows.innerHTML = "";
+
+    if (snapshot.empty) {
+      rows.innerHTML = `
+        <tr>
+          <td colspan="5" class="empty-state">
+            📭 No events created yet
+          </td>
+        </tr>
+      `;
+      return;
+    }
+
+    snapshot.forEach((docSnap) => {
+      const e = docSnap.data();
+      const id = docSnap.id;
+
+      const eventDate = new Date(e.date);
+      eventDate.setHours(0,0,0,0);
+
+      const today = new Date();
+      today.setHours(0,0,0,0);
+
+      let status = "Upcoming";
+      if (eventDate.getTime() === today.getTime()) status = "Ongoing";
+      else if (eventDate < today) status = "Completed";
+
+      rows.innerHTML += `
+        <tr>
+          <td>
+            <b>${e.name}</b><br>
+            <small>${e.activityNumber}</small><br>
+            ${e.venue}
+          </td>
+          <td>${e.department}</td>
+          <td>${eventDate.toDateString()}</td>
+          <td>
+            <span class="badge ${status.toLowerCase()}">${status}</span>
+          </td>
+          <td>
+            <button onclick="viewEvent('${id}')">View</button>
+            <button onclick="editEvent('${id}')">Edit</button>
+            <button onclick="deleteEvent('${id}')">Delete</button>
+          </td>
+        </tr>
+      `;
+    });
+  });
+}
+
+/* 👁 VIEW */
+window.viewEvent = (id) => {
+  localStorage.setItem("eventId", id);
+  window.location.href = "event_details.html";
+};
+
+/* ✏️ EDIT */
+window.editEvent = (id) => {
+  localStorage.setItem("eventId", id);
+  window.location.href = "event_form.html";
+};
+
+/* 🗑 DELETE */
+window.deleteEvent = async (id) => {
+  if (!confirm("Delete this event?")) return;
+  await deleteDoc(doc(db, "events", id));
+};
+
+/* 🔙 BACK */
+document.getElementById("backBtn").onclick = () => {
+  window.location.href = "teacher-dashboard.html";
+};
+</script>
+
+</body>
+</html> 

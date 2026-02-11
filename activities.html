@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Saved Activities</title>
+<style>
+body{font-family:system-ui;background:#f4f6f9;padding:20px}
+.container{background:white;padding:25px;border-radius:10px;max-width:900px;margin:auto}
+.card{border:1px solid #ccc;padding:15px;border-radius:8px;margin-top:15px}
+button{padding:6px 12px;background:#2563eb;color:white;border:none;border-radius:5px;margin-right:8px}
+.delete{background:#dc2626}
+.download{background:#059669}
+</style>
+ <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+<h2>Saved Activities</h2>
+<div id="list"></div>
+</div>
+ <!-- Back Button -->
+<button id="backBtn" title="Go Back">⬅</button>
+
+<script>
+const data = JSON.parse(localStorage.getItem("activities") || "[]");
+const list = document.getElementById("list");
+
+if(data.length === 0){
+  list.innerHTML = "<p>No activities saved.</p>";
+}
+
+data.forEach(a=>{
+  const div = document.createElement("div");
+  div.className="card";
+  div.innerHTML = `
+    <h3>${a.activity}</h3>
+    <p>${a.dept} | ${a.year}</p>
+
+    <button onclick="view(${a.id})">View Report</button>
+    <button class="download" onclick="download(${a.id})">Download PDF</button>
+    <button class="delete" onclick="del(${a.id})">Delete</button>
+  `;
+  list.appendChild(div);
+});
+
+function view(id){
+  window.location = "report.html?id=" + id;
+}
+
+function download(id){
+  window.location = "report.html?id=" + id + "&pdf=1";
+}
+
+function del(id){
+  if(!confirm("Delete this activity?")) return;
+  let all = JSON.parse(localStorage.getItem("activities"));
+  all = all.filter(a => a.id !== id);
+  localStorage.setItem("activities", JSON.stringify(all));
+  location.reload();
+}
+
+// bakcbtn
+document.getElementById("backBtn").addEventListener("click", () => {
+  window.history.back();
+});
+</script>
+
+
+</body>
+</html>
