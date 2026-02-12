@@ -14,3 +14,4 @@ function getStatus(date) {
   if (date === today) return "ongoing";
   return "upcoming";
 }
+
