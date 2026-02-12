@@ -3,8 +3,5 @@ function goToActivityList() {
 }
 
 function goToEventList() {
-  window.location.href = "views/event_list.html";
+  window.location.href = "event_list.html";
 }
-
-
-

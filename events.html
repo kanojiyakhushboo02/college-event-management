@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <title>Events</title>
-  <link rel="stylesheet" href="../public/css/style.css">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
@@ -123,7 +123,7 @@ onSnapshot(q, (snapshot) => {
 // expose function globally
 window.openEvent = function (id) {
   localStorage.setItem("eventId", id);
-  window.location.href = "event_details.html";
+  window.location.href = "event-details.html";
 };
 
 // back button
@@ -141,5 +141,3 @@ document.getElementById("backBtn").addEventListener("click", () => {
 
 </body>
 </html>
-
-

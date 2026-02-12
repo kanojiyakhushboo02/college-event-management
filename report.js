@@ -95,5 +95,3 @@ if(action === "download"){
     .save()
     .then(() => localStorage.removeItem("action"));
 }
-
-

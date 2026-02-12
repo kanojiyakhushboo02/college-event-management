@@ -45,6 +45,5 @@ document.addEventListener("DOMContentLoaded", () => {
 // ===== OPEN EVENT =====
 function openEvent(id) {
   localStorage.setItem("eventId", id);
-  window.location.href = "views/event.html";
+  window.location.href = "event.html";
 }
-
