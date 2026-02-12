@@ -1,0 +1,8 @@
+{
+  "servers": {
+    "college-event-management Docs": {
+      "type": "sse",
+      "url": "https://gitmcp.io/kanojiyakhushboo02/college-event-management"
+    }
+  }
+}
