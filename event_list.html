@@ -151,6 +151,185 @@ td button:nth-child(3):hover {
 #backBtn:hover {
   transform: scale(1.1);
 }
+/* ===== HEADER FLEX ===== */
+.header-flex {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* ===== TAB STYLE ===== */
+.tab-container {
+  position: relative;
+  display: flex;
+  gap: 20px;
+}
+
+.tab {
+  background: none;
+  border: none;
+  color: white;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  padding: 6px 4px;
+  position: relative;
+  opacity: 0.6;
+  transition: opacity 0.3s ease;
+}
+
+.tab:hover {
+  opacity: 1;
+}
+
+.tab.active {
+  opacity: 1;
+}
+
+/* Underline Indicator */
+.tab-indicator {
+  position: absolute;
+  bottom: -4px;
+  height: 3px;
+  width: 80px;
+  background: #fbbf24;
+  border-radius: 3px;
+  transition: transform 0.3s ease, width 0.3s ease;
+}
+
+/* ===== HEADER FLEX ===== */
+.header-flex {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* ===== RIGHT CONTROLS ===== */
+.right-controls {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+/* ===== SEARCH ===== */
+#searchInput {
+  padding: 6px 12px;
+  border-radius: 20px;
+  border: none;
+  outline: none;
+  font-size: 14px;
+  width: 180px;
+  transition: width 0.3s ease;
+}
+
+#searchInput:focus {
+  width: 220px;
+}
+
+/* ===== TABS ===== */
+.tab-container {
+  position: relative;
+  display: flex;
+  gap: 20px;
+}
+
+.tab {
+  background: none;
+  border: none;
+  color: white;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  padding: 6px 4px;
+  opacity: 0.6;
+  transition: opacity 0.3s ease;
+}
+
+.tab:hover {
+  opacity: 1;
+}
+
+.tab.active {
+  opacity: 1;
+}
+
+.tab-indicator {
+  position: absolute;
+  bottom: -4px;
+  height: 3px;
+  width: 80px;
+  background: #fbbf24;
+  border-radius: 3px;
+  transition: transform 0.3s ease, width 0.3s ease;
+}
+
+/* ===== HEADER LAYOUT ===== */
+.header-flex {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+.left-section {
+  display: flex;
+  align-items: center;
+}
+
+.right-controls {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+/* REMOVE center alignment */
+.main-title {
+  margin: 0;
+  text-align: left;
+}
+
+/* ===== SEARCH ===== */
+#searchInput {
+  padding: 6px 14px;
+  border-radius: 20px;
+  border: none;
+  outline: none;
+  font-size: 14px;
+  width: 180px;
+}
+
+/* ===== TABS ===== */
+.tab-container {
+  position: relative;
+  display: flex;
+  gap: 20px;
+}
+
+.tab {
+  background: none;
+  border: none;
+  color: white;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  padding: 6px 4px;
+  opacity: 0.6;
+  transition: opacity 0.3s ease;
+}
+
+.tab.active {
+  opacity: 1;
+}
+
+.tab-indicator {
+  position: absolute;
+  bottom: -4px;
+  height: 3px;
+  width: 80px;
+  background: #fbbf24;
+  border-radius: 3px;
+  transition: transform 0.3s ease, width 0.3s ease;
+}
 
 /* ===== ANIMATIONS ===== */
 @keyframes fadeInScale {
@@ -205,10 +384,47 @@ td button:nth-child(3):hover {
   </div>
 </div>
 
-
 <header class="header">
-  <h1 class="main-title">Event List</h1>
+  <div class="header-flex">
+
+    <!-- LEFT -->
+    <div class="left-section">
+      <h1 class="main-title">Event List</h1>
+    </div>
+
+    <!-- RIGHT -->
+    <div class="right-controls">
+
+      <input 
+        type="text" 
+        id="searchInput" 
+        placeholder="Search event..."
+        oninput="handleSearch()"
+      />
+
+      <div class="tab-container">
+        <button class="tab active" 
+          id="publishedNavBtn"
+          onclick="filterEvents('published')">
+          Published
+        </button>
+
+        <button class="tab" 
+          id="draftNavBtn"
+          onclick="filterEvents('draft')">
+          Drafts (<span id="draftCount">0</span>)
+        </button>
+
+        <div class="tab-indicator"></div>
+      </div>
+
+    </div>
+
+  </div>
 </header>
+
+
+
 
 <main class="container">
   <table>
@@ -285,6 +501,11 @@ from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
 
 const rows = document.getElementById("eventRows");
 
+let allEvents = [];
+let currentFilter = "published"; // default show published
+let searchText = "";
+
+
 /* 🔐 AUTH CHECK */
 onAuthStateChanged(auth, (user) => {
   if (!user) {
@@ -294,6 +515,7 @@ onAuthStateChanged(auth, (user) => {
   }
 });
 
+
 /* 📥 REAL-TIME LOAD EVENTS */
 function loadEvents(uid) {
   const q = query(
@@ -302,7 +524,8 @@ function loadEvents(uid) {
   );
 
   onSnapshot(q, (snapshot) => {
-    rows.innerHTML = "";
+
+    allEvents = [];
 
     if (snapshot.empty) {
       rows.innerHTML = `
@@ -316,41 +539,179 @@ function loadEvents(uid) {
     }
 
     snapshot.forEach((docSnap) => {
-      const e = docSnap.data();
-      const id = docSnap.id;
+      allEvents.push({
+        id: docSnap.id,
+        ...docSnap.data()
+      });
+    });
 
-      const eventDate = new Date(e.date);
-      eventDate.setHours(0,0,0,0);
+    updateDraftCount();
+    renderEvents();
+    setTimeout(() => {
+  filterEvents("published");
+}, 100);
 
-      const today = new Date();
-      today.setHours(0,0,0,0);
+  });
+}
 
-      let status = "Upcoming";
-      if (eventDate.getTime() === today.getTime()) status = "Ongoing";
-      else if (eventDate < today) status = "Completed";
 
+/* 🔎 FILTER FUNCTION */
+window.filterEvents = (type) => {
+  currentFilter = type;
+
+  const publishedBtn = document.getElementById("publishedNavBtn");
+  const draftBtn = document.getElementById("draftNavBtn");
+  const indicator = document.querySelector(".tab-indicator");
+
+  if (type === "published") {
+    publishedBtn.classList.add("active");
+    draftBtn.classList.remove("active");
+
+    indicator.style.transform = "translateX(0px)";
+    indicator.style.width = publishedBtn.offsetWidth + "px";
+  } else {
+    draftBtn.classList.add("active");
+    publishedBtn.classList.remove("active");
+
+    indicator.style.transform =
+      "translateX(" + (publishedBtn.offsetWidth + 20) + "px)";
+    indicator.style.width = draftBtn.offsetWidth + "px";
+  }
+
+  renderEvents();
+};
+
+// search
+window.handleSearch = () => {
+  searchText = document
+    .getElementById("searchInput")
+    .value
+    .toLowerCase();
+
+  renderEvents();
+};
+
+
+
+/* 🔢 UPDATE DRAFT COUNT */
+function updateDraftCount() {
+  const draftTotal = allEvents.filter(e => e.status === "draft").length;
+  document.getElementById("draftCount").innerText = draftTotal;
+}
+
+
+/* 🎨 RENDER EVENTS */
+function renderEvents() {
+
+  rows.innerHTML = "";
+
+  let filtered;
+
+  if (currentFilter === "draft") {
+  filtered = allEvents.filter(e => e.status === "draft");
+} else {
+  filtered = allEvents.filter(e => e.status === "published");
+}
+
+/* 🔎 Apply Search */
+if (searchText) {
+  filtered = filtered.filter(e =>
+    (e.name || "").toLowerCase().includes(searchText) ||
+    (e.department || "").toLowerCase().includes(searchText) ||
+    (e.venue || "").toLowerCase().includes(searchText)
+  );
+}
+
+
+  if (filtered.length === 0) {
+    rows.innerHTML = `
+      <tr>
+        <td colspan="5" class="empty-state">
+          No events found
+        </td>
+      </tr>
+    `;
+    return;
+  }
+
+  filtered.forEach(e => {
+
+    const id = e.id;
+
+    /* ================= DRAFT ================= */
+    if (e.status === "draft") {
       rows.innerHTML += `
-        <tr>
+        <tr style="background:#fff7ed;">
           <td>
-            <b>${e.name}</b><br>
-            <small>${e.activityNumber}</small><br>
-            ${e.venue}
+            <b>${e.name || "Untitled Draft"}</b><br>
+            <small>Draft</small>
           </td>
-          <td>${e.department}</td>
-          <td>${eventDate.toDateString()}</td>
+          <td>${e.department || "-"}</td>
+          <td>-</td>
           <td>
-            <span class="badge ${status.toLowerCase()}">${status}</span>
+            <span class="badge upcoming">Draft</span>
           </td>
           <td>
-            <button onclick="viewEvent('${id}')">View</button>
-            <button onclick="editEvent('${id}')">Edit</button>
+            <button onclick="editEvent('${id}')">Continue</button>
             <button onclick="deleteEvent('${id}')">Delete</button>
           </td>
         </tr>
       `;
-    });
+      return;
+    }
+
+    /* ================= PUBLISHED ================= */
+    const eventDate = new Date(e.date);
+    eventDate.setHours(0,0,0,0);
+
+    const today = new Date();
+    today.setHours(0,0,0,0);
+
+    let status = "Upcoming";
+    if (eventDate.getTime() === today.getTime()) status = "Ongoing";
+    else if (eventDate < today) status = "Completed";
+
+    rows.innerHTML += `
+      <tr>
+        <td>
+          <b>${e.name}</b><br>
+          <small>${e.activityNumber || ""}</small><br>
+          ${e.venue || ""}
+        </td>
+        <td>${e.department}</td>
+        <td>${eventDate.toDateString()}</td>
+        <td>
+          <span class="badge ${status.toLowerCase()}">${status}</span>
+        </td>
+        <td>
+          <button onclick="viewEvent('${id}')">View</button>
+          <button id="edit-${id}" onclick="editEvent('${id}')">Edit</button>
+          <button id="delete-${id}" onclick="deleteEvent('${id}')">Delete</button>
+        </td>
+      </tr>
+    `;
+
+    /* ⏳ Disable Edit & Delete after 10 seconds */
+    setTimeout(() => {
+      const editBtn = document.getElementById(`edit-${id}`);
+      const deleteBtn = document.getElementById(`delete-${id}`);
+
+      if (editBtn) {
+        editBtn.disabled = true;
+        editBtn.style.opacity = "0.5";
+        editBtn.style.cursor = "not-allowed";
+      }
+
+      if (deleteBtn) {
+        deleteBtn.disabled = true;
+        deleteBtn.style.opacity = "0.5";
+        deleteBtn.style.cursor = "not-allowed";
+      }
+    }, 10000);
+
   });
 }
+
 
 /* 👁 VIEW */
 window.viewEvent = (id) => {
@@ -358,11 +719,13 @@ window.viewEvent = (id) => {
   window.location.href = "event_details.html";
 };
 
+
 /* ✏️ EDIT */
 window.editEvent = (id) => {
   localStorage.setItem("eventId", id);
   window.location.href = "event_form.html";
 };
+
 
 /* 🗑 DELETE */
 window.deleteEvent = async (id) => {
@@ -370,10 +733,12 @@ window.deleteEvent = async (id) => {
   await deleteDoc(doc(db, "events", id));
 };
 
+
 /* 🔙 BACK */
 document.getElementById("backBtn").onclick = () => {
   window.location.href = "teacher-dashboard.html";
 };
+
 </script>
 
 </body>

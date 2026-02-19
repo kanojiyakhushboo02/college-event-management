@@ -21,45 +21,67 @@ button{padding:6px 12px;background:#2563eb;color:white;border:none;border-radius
  <!-- Back Button -->
 <button id="backBtn" title="Go Back">⬅</button>
 
-<script>
-const data = JSON.parse(localStorage.getItem("activities") || "[]");
+<script type="module">
+import { db } from "./firebase/firebase.js";
+import { collection, getDocs, deleteDoc, doc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
 const list = document.getElementById("list");
 
-if(data.length === 0){
-  list.innerHTML = "<p>No activities saved.</p>";
+async function loadActivities() {
+  try {
+    const snap = await getDocs(collection(db, "activities"));
+    
+    if (snap.empty) {
+      list.innerHTML = "<p>No activities saved.</p>";
+      return;
+    }
+
+    snap.forEach(docSnap => {
+      const a = docSnap.data();
+      const div = document.createElement("div");
+      div.className = "card";
+      div.innerHTML = `
+        <h3>${a.activity}</h3>
+        <p>${a.dept} | ${a.year}</p>
+
+        <button onclick="view('${docSnap.id}')">View Report</button>
+        <button class="download" onclick="download('${docSnap.id}')">Download PDF</button>
+        <button class="delete" onclick="del('${docSnap.id}')">Delete</button>
+      `;
+      list.appendChild(div);
+    });
+  } catch (error) {
+    console.error("Error loading activities:", error);
+    list.innerHTML = "<p>Error loading activities. Please try again.</p>";
+  }
 }
 
-data.forEach(a=>{
-  const div = document.createElement("div");
-  div.className="card";
-  div.innerHTML = `
-    <h3>${a.activity}</h3>
-    <p>${a.dept} | ${a.year}</p>
+window.view = function(id) {
+  localStorage.setItem("activityId", id);
+  window.location = "report_view.html";
+};
 
-    <button onclick="view(${a.id})">View Report</button>
-    <button class="download" onclick="download(${a.id})">Download PDF</button>
-    <button class="delete" onclick="del(${a.id})">Delete</button>
-  `;
-  list.appendChild(div);
-});
+window.download = function(id) {
+  localStorage.setItem("activityId", id);
+  localStorage.setItem("action", "download");
+  window.location = "report_view.html";
+};
 
-function view(id){
-  window.location = "report.html?id=" + id;
-}
+window.del = async function(id) {
+  if (!confirm("Delete this activity?")) return;
+  try {
+    await deleteDoc(doc(db, "activities", id));
+    location.reload();
+  } catch (error) {
+    console.error("Error deleting activity:", error);
+    alert("Error deleting activity");
+  }
+};
 
-function download(id){
-  window.location = "report.html?id=" + id + "&pdf=1";
-}
+// Load activities on page load
+loadActivities();
 
-function del(id){
-  if(!confirm("Delete this activity?")) return;
-  let all = JSON.parse(localStorage.getItem("activities"));
-  all = all.filter(a => a.id !== id);
-  localStorage.setItem("activities", JSON.stringify(all));
-  location.reload();
-}
-
-// bakcbtn
+// Back button
 document.getElementById("backBtn").addEventListener("click", () => {
   window.history.back();
 });

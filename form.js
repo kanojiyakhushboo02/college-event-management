@@ -1,8 +1,12 @@
-function saveActivity(){
+// This file contains form utilities for activity forms
+// Main form saving is now handled in report.html with Firebase Firestore
 
+import { db, storage } from "./firebase/firebase.js";
+import { collection, addDoc, doc, updateDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+import { ref, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-storage.js";
+
+async function saveActivity() {
   const activityData = {
-    id: Date.now(),
-
     // Main Activity
     dept: document.getElementById("dept").value,
     activity: document.getElementById("activity").value,
@@ -11,12 +15,10 @@ function saveActivity(){
     activityNo: document.getElementById("activityNo").value,
     coordinator: document.getElementById("coordinator").value,
     staff: document.getElementById("staff").value,
-
     collab: document.querySelector("input[name='collab']:checked")?.value || "",
     fund: document.querySelector("input[name='fund']:checked")?.value || "",
     nature: document.querySelector("input[name='nature']:checked")?.value || "",
     type: document.querySelector("input[name='type']:checked")?.value || "",
-
     objectives: document.getElementById("objectives").value,
 
     // Sub Activities
@@ -38,13 +40,20 @@ function saveActivity(){
     })),
 
     // Proofs & Documents
-    proofs: [...document.querySelectorAll(".proof:checked")]
-              .map(p => p.value)
+    proofs: [...document.querySelectorAll(".proof:checked")].map(p => p.value),
+    
+    createdAt: new Date().toISOString()
   };
 
-  let all = JSON.parse(localStorage.getItem("activities") || "[]");
-  all.push(activityData);
-  localStorage.setItem("activities", JSON.stringify(all));
-
-  alert("Activity Saved Successfully!");
+  try {
+    // Save to Firestore
+    const docRef = await addDoc(collection(db, "activities"), activityData);
+    localStorage.setItem("activityId", docRef.id);
+    alert("Activity Saved Successfully!");
+    return docRef.id;
+  } catch (error) {
+    console.error("Error saving activity:", error);
+    alert("Error saving activity: " + error.message);
+    return null;
+  }
 }

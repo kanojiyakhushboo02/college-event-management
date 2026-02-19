@@ -1,38 +1,55 @@
-const list = getActivities();
-const rows = document.getElementById("rows");
+import { db } from "./firebase/firebase.js";
+import { deleteDoc, doc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+import { getActivities } from "./data.js";
 
-rows.innerHTML = "";
+let activities = [];
 
-list.forEach((a, i) => {
-  rows.innerHTML += `
-    <tr>
-      <td>
-        <b>${a.activity}</b><br>
-        ${a.dept} (${a.year})<br>
-        <small>Status: ${a.status}</small>
-      </td>
-      <td class="action-group">
-        <button onclick="openReport(${i}, 'view')">View</button>
-        <button onclick="openReport(${i}, 'download')">Download</button>
-        <button class="delete-btn" onclick="del(${i})">Delete</button>
-      </td>
-    </tr>
-  `;
-});
+async function loadActivities() {
+  activities = await getActivities();
+  const rows = document.getElementById("rows");
+  
+  if (!rows) return; // Only run if table rows exist
+  
+  rows.innerHTML = "";
 
-function openReport(i, action) {
-  localStorage.setItem("current", i);
+  activities.forEach((a) => {
+    rows.innerHTML += `
+      <tr>
+        <td>
+          <b>${a.activity}</b><br>
+          ${a.dept} (${a.year})<br>
+          <small>Status: ${a.status || "N/A"}</small>
+        </td>
+        <td class="action-group">
+          <button onclick="openReport('${a.id}', 'view')">View</button>
+          <button onclick="openReport('${a.id}', 'download')">Download</button>
+          <button class="delete-btn" onclick="del('${a.id}')">Delete</button>
+        </td>
+      </tr>
+    `;
+  });
+}
+
+window.openReport = function(activityId, action) {
+  localStorage.setItem("activityId", activityId);
   localStorage.setItem("action", action);
   location.href = "report.html";
-}
+};
 
-function del(i) {
+window.del = async function(activityId) {
   if (confirm("Delete this activity?")) {
-    list.splice(i, 1);
-    saveActivities(list);
-    location.reload();
+    try {
+      await deleteDoc(doc(db, "activities", activityId));
+      location.reload();
+    } catch (error) {
+      console.error("Error deleting activity:", error);
+      alert("Error deleting activity");
+    }
   }
-}
+};
+
+// Load activities on page load
+document.addEventListener("DOMContentLoaded", loadActivities);
 
 
 //go back

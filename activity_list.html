@@ -4,13 +4,85 @@
   <meta charset="UTF-8">
   <title>Activity List</title>
   <link rel="stylesheet" href="style.css">
+  <style>
+    .action-buttons {
+  display:flex;
+  gap:8px;
+}
+
+/* Common button style */
+.action-buttons button {
+  padding:6px 14px;
+  border:none;
+  border-radius:6px;
+  font-size:13px;
+  cursor:pointer;
+  transition:0.2s;
+}
+
+/* View Button */
+.view-btn {
+  background:#2563eb;
+  color:white;
+}
+
+.view-btn:hover {
+  background:#1d4ed8;
+}
+
+/* Edit Button */
+.edit-btn {
+  background:#f59e0b;
+  color:white;
+}
+
+.edit-btn:hover {
+  background:#d97706;
+}
+
+/* Delete Button */
+.delete-btn {
+  background:#dc2626;
+  color:white;
+}
+
+.delete-btn:hover {
+  background:#b91c1c;
+}
+
+  </style>
 </head>
 
 <body>
 
-<header class="header">
-  <h1 class="main-title">Activity List</h1>
-</header>
+<!-- TOP BAR -->
+<div style="background:#1f3a8a;color:white;padding:15px;display:flex;justify-content:space-between;align-items:center;">
+
+  <h2 style="margin:0;">Activity List</h2>
+
+  <div style="display:flex;gap:15px;align-items:center;">
+
+    <!-- SEARCH -->
+    <input type="text" id="searchInput"
+      placeholder="Search activity..."
+      style="padding:6px 12px;border-radius:20px;border:none;">
+
+    <!-- TABS -->
+    <div>
+      <button id="publishedBtn"
+        style="background:white;color:#1f3a8a;border:none;padding:6px 12px;border-radius:20px;">
+        Published
+      </button>
+
+      <button id="draftBtn"
+        style="background:transparent;color:white;border:1px solid white;padding:6px 12px;border-radius:20px;">
+        Drafts
+      </button>
+    </div>
+
+  </div>
+</div>
+
 
 <main class="container">
   <table style="width:100%; border-collapse:collapse;">
@@ -32,8 +104,20 @@ import { db } from "./firebase/firebase.js";
 import { collection, getDocs, deleteDoc, doc }
   from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 
+let currentFilter = "published"; // default tab
+
+let editId = localStorage.getItem("editActivityId");
+
+if (editId) {
+  loadActivityForEdit(editId);
+}
+
+
 async function loadActivities() {
+
   const rows = document.getElementById("activityRows");
+  const searchValue = document.getElementById("searchInput").value.toLowerCase();
+
   rows.innerHTML = "";
 
   const snap = await getDocs(collection(db, "activities"));
@@ -49,7 +133,17 @@ async function loadActivities() {
   }
 
   snap.forEach(d => {
+
     const a = d.data();
+console.log(a);
+
+    // FILTER BY TAB
+  if ((a.status || "published") !== currentFilter) return;
+
+
+    // FILTER BY SEARCH
+    if (searchValue && !a.activity.toLowerCase().includes(searchValue)) return;
+
     rows.innerHTML += `
       <tr>
         <td style="padding:10px;">
@@ -57,22 +151,64 @@ async function loadActivities() {
           ${a.dept} (${a.year})
         </td>
         <td style="padding:10px;">
-          <button onclick="view('${d.id}')">View</button>
-          <button onclick="download('${d.id}')">Download</button>
-          <button style="background:#dc2626;color:#fff;"
-            onclick="removeActivity('${d.id}')">Delete</button>
-        </td>
+  <div class="action-buttons">
+
+    <button class="view-btn"
+      onclick="view('${d.id}')">
+      View
+    </button>
+
+    <button class="edit-btn"
+      onclick="edit('${d.id}')">
+      Edit
+    </button>
+
+    <button class="delete-btn"
+      onclick="removeActivity('${d.id}')">
+      Delete
+    </button>
+
+  </div>
+</td>
+
       </tr>`;
   });
+
 }
+document.getElementById("publishedBtn").onclick = () => {
+  currentFilter = "published";
+  document.getElementById("publishedBtn").style.background = "white";
+  document.getElementById("publishedBtn").style.color = "#1f3a8a";
+  document.getElementById("draftBtn").style.background = "transparent";
+  document.getElementById("draftBtn").style.color = "white";
+  loadActivities();
+};
+
+document.getElementById("draftBtn").onclick = () => {
+  currentFilter = "draft";
+  document.getElementById("draftBtn").style.background = "white";
+  document.getElementById("draftBtn").style.color = "#1f3a8a";
+  document.getElementById("publishedBtn").style.background = "transparent";
+  document.getElementById("publishedBtn").style.color = "white";
+  loadActivities();
+};
+
+document.getElementById("searchInput").addEventListener("input", loadActivities);
+
 
 /* VIEW / DOWNLOAD */
 window.view = (id) => {
   localStorage.setItem("activityId", id);
-  window.location.href = "report.html";
+  window.location.href = "report_view.html";
 };
 
 window.download = window.view;
+
+//edit
+window.edit = (id) => {
+  localStorage.setItem("activityId", id);
+  window.location.href = "report_form.html";
+};
 
 /* DELETE */
 window.removeActivity = async (id) => {

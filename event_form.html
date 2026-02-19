@@ -7,7 +7,7 @@
 </head>
 
 <!-- 🔐 AUTH CHECK -->
-<script type="module">
+<!-- <script type="module">
   import { auth } from "./firebase/firebase.js";
   import { onAuthStateChanged } 
     from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
@@ -17,7 +17,7 @@
       window.location.href = "auth.html";
     }
   });
-</script>
+</script> -->
 
 <body>
 
@@ -70,25 +70,43 @@
     <textarea id="subEvents"></textarea>
 
     <button type="submit" class="login-btn">Save Event</button>
+    <!-- trial -->
+    <button type="button" id="draftBtn">Save as Draft</button>
+
+
+&nbsp;&nbsp;
   </form>
 </main>
 
-<!-- 🔥 FIRESTORE LOGIC -->
+<!-- 🔥 FIREBASE LOGIC -->
 <script type="module">
+
 import { db, auth } from "./firebase/firebase.js";
-import {
-  collection,
-  addDoc,
-  doc,
-  getDoc,
-  updateDoc,
-  serverTimestamp
+import { 
+  collection, 
+  addDoc, 
+  doc, 
+  getDoc, 
+  updateDoc, 
+  serverTimestamp 
 } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+import { onAuthStateChanged } 
+from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+
+/* 🔐 AUTH CHECK */
+onAuthStateChanged(auth, (user) => {
+  if (!user) {
+    window.location.href = "auth.html";
+  }
+});
 
 const eventId = localStorage.getItem("eventId");
 const formTitle = document.getElementById("formTitle");
+const form = document.getElementById("eventForm");
+const draftBtn = document.getElementById("draftBtn");
 
-/* 🟡 EDIT MODE: LOAD DATA */
+/* 🟡 EDIT MODE */
 if (eventId) {
   formTitle.innerText = "Edit Event";
 
@@ -98,61 +116,110 @@ if (eventId) {
   if (snap.exists()) {
     const e = snap.data();
 
-    document.getElementById("eventName").value = e.name;
-    document.getElementById("activityNumber").value = e.activityNumber;
-    document.getElementById("department").value = e.department;
-    document.getElementById("eventType").value = e.eventType;
-    document.getElementById("eventDate").value = e.date;
-    document.getElementById("venue").value = e.venue;
-    document.getElementById("coordinator").value = e.coordinator;
-    document.getElementById("description").value = e.description;
+    document.getElementById("eventName").value = e.name || "";
+    document.getElementById("activityNumber").value = e.activityNumber || "";
+    document.getElementById("department").value = e.department || "";
+    document.getElementById("eventType").value = e.eventType || "";
+    document.getElementById("eventDate").value = e.date || "";
+    document.getElementById("venue").value = e.venue || "";
+    document.getElementById("coordinator").value = e.coordinator || "";
+    document.getElementById("description").value = e.description || "";
     document.getElementById("subEvents").value = e.subEvents || "";
   }
 }
 
-/* 💾 SAVE / UPDATE */
-document.getElementById("eventForm").addEventListener("submit", async (e) => {
+/* 🟢 SAVE / PUBLISH */
+form.addEventListener("submit", async (e) => {
   e.preventDefault();
 
   const user = auth.currentUser;
   if (!user) return alert("Not logged in");
 
   const eventData = {
-  name: document.getElementById("eventName").value,
-  activityNumber: document.getElementById("activityNumber").value,
-  department: document.getElementById("department").value,
-  eventType: document.getElementById("eventType").value,
-  date: document.getElementById("eventDate").value,
-  venue: document.getElementById("venue").value,
-  coordinator: document.getElementById("coordinator").value,
-  description: document.getElementById("description").value,
-  subEvents: document.getElementById("subEvents").value,
-
-  teacherId: user.uid,
-  createdAt: serverTimestamp()
-};
-
+    name: eventName.value,
+    activityNumber: activityNumber.value,
+    department: department.value,
+    eventType: eventType.value,
+    date: eventDate.value,
+    venue: venue.value,
+    coordinator: coordinator.value,
+    description: description.value,
+    subEvents: subEvents.value,
+    teacherId: user.uid,
+    status: "published",
+    createdAt: serverTimestamp()
+  };
 
   try {
     if (eventId) {
-      // ✏️ UPDATE
       await updateDoc(doc(db, "events", eventId), eventData);
       localStorage.removeItem("eventId");
       alert("Event updated successfully!");
     } else {
-      // ➕ ADD
-      await addDoc(collection(db, "events"), {
-        ...eventData,
-        createdAt: serverTimestamp()
-      });
-      alert("Event added successfully!");
+      await addDoc(collection(db, "events"), eventData);
+      alert("Event published successfully!");
     }
 
     window.location.href = "event_list.html";
+
   } catch (err) {
     alert(err.message);
   }
 });
+
+
+/* 🟡 SAVE AS DRAFT */
+let isSavingDraft = false;
+
+draftBtn.addEventListener("click", async () => {
+
+  if (isSavingDraft) return; // prevent double click
+  isSavingDraft = true;
+  draftBtn.disabled = true;
+
+  const user = auth.currentUser;
+  if (!user) {
+    isSavingDraft = false;
+    draftBtn.disabled = false;
+    return alert("Not logged in");
+  }
+
+  const draftData = {
+    name: eventName.value,
+    activityNumber: activityNumber.value,
+    department: department.value,
+    eventType: eventType.value,
+    date: eventDate.value,
+    venue: venue.value,
+    coordinator: coordinator.value,
+    description: description.value,
+    subEvents: subEvents.value,
+    teacherId: user.uid,
+    status: "draft",
+    updatedAt: serverTimestamp()
+  };
+
+  try {
+    if (eventId) {
+      await updateDoc(doc(db, "events", eventId), draftData);
+      alert("Draft updated!");
+    } else {
+      await addDoc(collection(db, "events"), draftData);
+      alert("Draft saved!");
+    }
+
+    window.location.href = "event_list.html";
+
+  } catch (err) {
+    alert(err.message);
+  }
+
+  isSavingDraft = false;
+});
+
+
+
+
 </script>
 
 </body>

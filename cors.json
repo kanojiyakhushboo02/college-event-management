@@ -1,0 +1,16 @@
+[
+  {
+    "origin": [
+      "http://localhost:*",
+      "http://127.0.0.1:*",
+      "https://localhost:*"
+    ],
+    "method": ["GET", "HEAD", "DELETE", "PUT", "POST", "OPTIONS"],
+    "responseHeader": [
+      "Content-Type",
+      "x-goog-meta-*",
+      "cache-control"
+    ],
+    "maxAgeSeconds": 3600
+  }
+]
