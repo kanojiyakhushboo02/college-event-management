@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Draft Activities</title>
+<style>
+body{
+  margin:0;
+  font-family: "Segoe UI", Tahoma, sans-serif;
+  background:#f3f4f6;
+}
+
+/* Page Title */
+h2{
+  padding:25px 40px 10px;
+  margin:0;
+  font-size:24px;
+  font-weight:600;
+}
+
+/* ===== PAGE HEADER ===== */
+.page-header{
+  background: linear-gradient(90deg,#0f1f4d,#1e3a8a);
+  padding:35px 0;
+  text-align:center;
+  color:white;
+  box-shadow:0 4px 15px rgba(0,0,0,0.15);
+}
+
+.header-content{
+  font-size:28px;
+  font-weight:600;
+  letter-spacing:0.5px;
+}
+
+/* ===== TABLE WRAPPER ===== */
+.table-wrapper{
+  width:90%;
+  max-width:1100px;
+  margin:-25px auto 50px;  /* pulls table slightly into header */
+  background:white;
+  border-radius:12px;
+  box-shadow:0 8px 25px rgba(0,0,0,0.08);
+  overflow:hidden;
+}
+
+/* ===== TABLE HEADER DARKER ===== */
+th{
+  background:#162a6c;  /* darker blue */
+  color:white;
+  padding:16px;
+  text-align:left;
+  font-size:14px;
+}
+td{
+  padding:15px;
+  border-bottom:1px solid #e5e7eb;
+  font-size:14px;
+}
+
+tr:hover{
+  background:#f9fafb;
+}
+
+/* Buttons */
+button{
+  padding:6px 14px;
+  border:none;
+  border-radius:5px;
+  cursor:pointer;
+  font-size:13px;
+  margin-right:6px;
+}
+
+button:first-child{
+  background:#2563eb;
+  color:white;
+}
+
+button:last-child{
+  background:#ef4444;
+  color:white;
+}
+
+button:hover{
+  opacity:0.85;
+}
+</style>
+</head>
+<body>
+
+
+<h2>Draft Activities</h2>
+
+<table border="1" width="100%">
+<thead>
+<tr>
+<th>Activity</th>
+<th>Dept</th>
+<th>Year</th>
+<th>Continue</th>
+</tr>
+</thead>
+<tbody id="draftRows"></tbody>
+</table>
+
+<script type="module">
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { 
+  getFirestore, 
+  collection, 
+  getDocs, 
+  query, 
+  where,
+  getDoc,
+  deleteDoc,
+  doc
+} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyApyAk5UTAACZ3DWc36hpXyUSRSbUQN6co",
+  authDomain: "college-event-management-9edb5.firebaseapp.com",
+  projectId: "college-event-management-9edb5",
+  storageBucket: "college-event-management-9edb5.firebasestorage.app",
+  messagingSenderId: "621348942920",
+  appId: "1:621348942920:web:9b217bc328bdd8a202947d"
+};
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+const q = query(collection(db,"activities"), where("status","==","draft"));
+const snapshot = await getDocs(q);
+
+let rows = document.getElementById("draftRows");
+
+snapshot.forEach((docSnap)=>{
+  const data = docSnap.data();
+  const id = docSnap.id;
+
+  rows.innerHTML += `
+  <tr>
+  <td>${data.activity || ""}</td>
+  <td>${data.dept || ""}</td>
+  <td>
+  <button onclick="continueDraft('${id}')">Continue</button>
+  </td>
+  </tr>
+  `;
+});
+
+window.continueDraft = async function(id){
+
+  const docSnap = await getDoc(doc(db,"activities",id));
+
+  if(docSnap.exists()){
+    localStorage.setItem("editData",
+      JSON.stringify(docSnap.data()));
+    localStorage.setItem("activityDocId", id);
+  }
+
+  window.location = "report_form.html";
+}
+
+async function loadDrafts(){
+
+  let rows = document.getElementById("draftRows");
+  rows.innerHTML = "";
+
+  const q = query(
+    collection(db,"activities"),
+    where("status","==","draft")
+  );
+
+  const querySnapshot = await getDocs(q);
+
+  querySnapshot.forEach((docSnap)=>{
+
+    const data = docSnap.data();
+    const id = docSnap.id;
+
+    rows.innerHTML += `
+      <tr>
+        <td>${data.activity || ""}</td>
+        <td>${data.dept || ""}</td>
+        <td>${data.year || ""}</td>
+        <td>
+          <button onclick="continueDraft('${id}')">Continue</button>
+          <button onclick="deleteDraft('${id}')">Delete</button>
+        </td>
+      </tr>
+    `;
+  });
+}
+window.continueDraft = function(id){
+  localStorage.setItem("activityDocId", id);
+  window.location = "report_form.html";
+};
+
+window.deleteDraft = async function(id){
+
+  try{
+
+    const confirmDelete = confirm("Delete this draft?");
+    if(!confirmDelete) return;
+
+    await deleteDoc(doc(db,"activities",id));
+
+    alert("Draft Deleted Successfully");
+
+    // reload table properly
+    loadDrafts();
+
+  }catch(error){
+    console.error("Delete error:", error);
+    alert("Delete failed. Check console.");
+  }
+};
+loadDrafts();
+
+
+
+</script>
+
+</body>
+</html>

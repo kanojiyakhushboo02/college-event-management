@@ -4,24 +4,116 @@
   <title>Teacher Dashboard</title>
   <!-- <link rel="stylesheet" href="style.css"> -->
   <link rel="stylesheet" href="teacher-dashboard.css">
+  <style>.header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:15px 25px;
+  background:#1e40af;
+}
+
+.main-title{
+  color:white;
+  margin:0;
+}
+
+/* NAV BUTTONS */
+.nav-btn{
+  background:white;
+  color:#1e40af;
+  border:none;
+  padding:8px 16px;
+  border-radius:15px;
+  font-weight:600;
+  cursor:pointer;
+  margin-right:10px;
+  transition:0.3s;
+}
+
+.nav-btn:hover{
+  background:#e0e7ff;
+}
+
+.header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:15px 25px;
+  background:#1e40af;
+}
+
+.main-title{
+  color:white;
+  margin:0;
+}
+
+.navbar{
+  display:flex;
+  gap:15px;
+}
+
+.navbar button{
+  background:white;
+  color:#1e40af;
+  border:none;
+  padding:8px 16px;
+  border-radius:6px;
+  font-weight:600;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.navbar button:hover{
+  background:#e0e7ff;
+}
+</style>
 </head>
 
-<script type="module">
-  import { auth } from "./firebase/firebase.js";
-  import { onAuthStateChanged, signOut } 
-    from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+  <script type="module">
 
-  onAuthStateChanged(auth, (user) => {
-    if (!user) {
-      window.location.href = "auth.html";
-    }
-  });
+import { auth, db } from "./firebase/firebase.js";
 
-  window.logout = function () {
-    signOut(auth).then(() => {
-      window.location.href = "index.html";
-    });
-  };
+import { onAuthStateChanged }
+from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+
+import { doc, getDoc }
+from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+onAuthStateChanged(auth, async(user)=>{
+
+if(!user){
+
+window.location.href="auth.html";
+return;
+
+}
+
+const docSnap = await getDoc(doc(db,"users",user.uid));
+
+if(docSnap.data().role !== "teacher"){
+
+alert("Access denied");
+
+window.location.href="iqac_dashboard.html";
+
+}
+
+});
+
+import { signOut } from 
+"https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+
+window.logout = function(){
+
+signOut(auth).then(()=>{
+
+window.location.href="index.html";
+
+});
+
+};
+
+
 </script>
 
 
@@ -32,7 +124,7 @@
 
   <!-- LEFT SIDE -->
   <div class="college-header-left">
-    <img src="logo.jpg" alt="College Logo" class="college-logo">
+    <img src="logo.jpeg" alt="College Logo" class="college-logo">
 
     <div class="college-title">
       <p class="trust-name">JANSEVA SAMITI SANCHALIT</p>
@@ -71,8 +163,15 @@
 
 
 <header class="header">
+
   <h1 class="main-title">Teacher Dashboard</h1>
-<button class="login-btn" onclick="logout()">Logout</button>
+
+  <nav class="navbar">
+    <button onclick="goHome()">Home</button>
+    <button onclick="goToAddActivity()">Add Activity</button>
+    <button onclick="goToAddEvent()">Add Event</button>
+    <button onclick="logout()">Logout</button>
+  </nav>
 
 </header>
 
@@ -161,7 +260,19 @@
 <script>
 
 
+// function goToAddActivity() {
+//   window.location.href = "report_form.html";
+// }
+
 function goToAddActivity() {
+
+  // Clear old stored activity data
+  localStorage.removeItem("activityDocId");
+  localStorage.removeItem("selectedSubIndex");
+  localStorage.removeItem("editData");
+  localStorage.removeItem("naacActivity");
+
+  // Open fresh form
   window.location.href = "report_form.html";
 }
 
@@ -171,7 +282,7 @@ function goToAddEvent() {
 
 /* CARD NAVIGATION */
 function goToActivityList() {
-  window.location.href = "activity_list.html";
+  window.location.href = "saved_activities.html";
 }
 
 function goToEventList() {
@@ -182,6 +293,10 @@ function goToEventList() {
 document.getElementById("backBtn").addEventListener("click", () => {
   window.location.href = "index.html"; // Principal dashboard
 });
+
+function goHome(){
+  window.location.href="index.html";
+}
 
 </script>
 

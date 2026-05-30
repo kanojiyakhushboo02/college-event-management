@@ -4,6 +4,162 @@
   <meta charset="UTF-8" />
   <title>College Events Portal</title>
   <link rel="stylesheet" href="style.css" />
+<style>
+   /* ===== LIVE ACTIVITY STATISTICS ===== */
+
+.live-title {
+  color: #1f3a8a;
+  margin-bottom: 18px;
+  font-weight: 700;
+}
+
+/* Background image with translucency */
+.activity-stats-section {
+  background: 
+    linear-gradient(rgba(255,255,255,0.75), rgba(255,255,255,0.75)),
+    url('books.jpg') center/cover no-repeat;
+  padding: 45px 20px;
+  border-radius: 12px;
+}
+
+/* Remove overlay completely */
+/* Delete .stats-overlay from your CSS */
+
+/* Horizontal layout */
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  text-align: center;
+}
+
+/* BLACK NUMBERS */
+.stat-item span {
+  display: block;
+  font-size: 40px;
+  font-weight: 800;
+  color: #000000;
+}
+
+/* BLACK TEXT */
+.stat-item p {
+  margin-top: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #000000;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .stats-row {
+    flex-direction: column;
+    gap: 20px;
+  }
+}
+
+/* evnet card */
+.highlight-wrapper{
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+  padding: 10px 0;
+}
+
+.highlight-track{
+  display: flex;
+  gap: 20px;
+  width: max-content;
+  animation: scrollEvents 25s linear infinite;
+}
+
+.highlight-card{
+  flex: 0 0 260px;
+  background: white;
+  padding: 15px;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+} 
+
+.container{
+  max-width: 1200px;
+  margin: auto;
+  padding: 0 20px;
+  box-sizing: border-box;
+}
+
+@keyframes scrollEvents {
+  from{
+    transform: translateX(0);
+  }
+  to{
+    transform: translateX(-50%);
+  }
+}
+
+.highlight-track:hover{
+  animation-play-state: paused;
+}
+canvas {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+}
+
+.chart-grid{
+  display:grid;
+  grid-template-columns: repeat(auto-fit, minmax(500px,1fr));
+  gap:30px;
+  margin-top:20px;
+}
+
+.chart-box{
+  height: 340px;   
+  padding:20px;           /* medium-large size */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.chart-box canvas{
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 320px;           /* prevents over-stretching */
+  max-height: 300px;
+}
+
+.slider{
+  width:100%;
+  overflow:hidden;
+  position:relative;
+}
+
+.slides{
+  display:flex;
+  animation: slideShow 15s infinite;
+}
+
+.slides img{
+  width:100%;
+  height:420px;
+  object-fit:cover;
+  flex-shrink:0;
+}
+
+@keyframes slideShow{
+
+0%{ transform:translateX(0); }
+
+33%{ transform:translateX(-100%); }
+
+66%{ transform:translateX(-200%); }
+
+100%{ transform:translateX(0); }
+
+}
+</style>
+<!-- //new stats -->
+ <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 </head>
 
 <body>
@@ -13,7 +169,7 @@
 <div class="college-header">
 
   <div class="college-header-left">
-    <img src="logo.jpg" alt="College Logo" class="college-logo">
+    <img src="logo.jpeg" alt="College Logo" class="college-logo">
 
     <div class="college-title">
       <p class="trust-name">JANSEVA SAMITI SANCHALIT</p>
@@ -62,15 +218,18 @@
     <a href="#about">About Us</a>
     <a href="#events">Events</a>
     <a href="#" id="authLink">SignUp / Login</a>
-  </nav>
+
+    
+<a href="#" id="iqacLogin">IQAC Login</a>  </nav>
 </header>
 
 <!-- IMAGE SLIDER -->
 <div class="slider">
   <div class="slides">
-    <img src="clg.jpg">
-    <img src="event1.jpg">
-    <img src="event2.jpg">
+    <img src="EVENT3.jpeg">
+    <!-- <img src="a.jpeg"> -->
+    <img src="event6.jpeg">
+     <img src="b.jpeg">
   </div>
 </div>
 
@@ -88,6 +247,56 @@ in the entire western suburbs of Mumbai. It is affiliated to SNDT Women's Univer
   <h2>Event Highlights</h2>
   <div class="highlight-wrapper">
     <div class="highlight-track" id="eventHighlights"></div>
+  </div>
+</section>
+
+<!-- ===== LIVE ACTIVITY STATISTICS ===== -->
+<section class="container">
+  <h2 class="live-title">Live Activity Statistics(Year 2026-2027)</h2>
+
+  <div class="activity-stats-section">
+  <div class="stats-row">
+
+    <div class="stat-item">
+      <span id="totalActivities">0</span>
+      <p>Total Activities</p>
+    </div>
+
+    <div class="stat-item">
+      <span id="totalCompleted">0</span>
+      <p>Completed</p>
+    </div>
+
+    <div class="stat-item">
+      <span id="totalOngoing">0</span>
+      <p>Ongoing</p>
+    </div>
+
+    <div class="stat-item">
+      <span id="totalUpcoming">0</span>
+      <p>Upcoming</p>
+    </div>
+
+  </div>
+</div>
+</section>
+
+<!-- stats section -->
+ <!-- ===== EVENT STATISTICS PIE CHART ===== -->
+<!-- ===== EVENT STATISTICS ===== -->
+<section class="container">
+  <h2 class="live-title">Event Statistics</h2>
+
+  <div class="chart-grid">
+
+    <div class="chart-box">
+      <canvas id="departmentChart"></canvas>
+    </div>
+
+    <div class="chart-box">
+      <canvas id="statusChart"></canvas>
+    </div>
+
   </div>
 </section>
 
@@ -163,18 +372,22 @@ in the entire western suburbs of Mumbai. It is affiliated to SNDT Women's Univer
 </footer>
 <!-- 🔥 AUTH SCRIPT -->
 <script type="module">
-import { auth } from "./firebase/firebase.js";
+    import { auth } from "./firebase/firebase.js";
 import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
-
+import { db } from "./firebase/firebase.js";
 const authLink = document.getElementById("authLink");
+const iqacLink = document.getElementById("iqacLogin");
 
+iqacLink.onclick = () => {
+  window.location.href = "iqac_dashboard.html";
+};
 window.handleAuthClick = function () {
   window.location.href = "auth.html";
 };
 
 onAuthStateChanged(auth, (user) => {
   if (user) {
-    authLink.textContent = "Logged In";
+    authLink.textContent = "view Dashboard";
     authLink.onclick = () => {
       window.location.href = "teacher-dashboard.html";
     };
@@ -189,13 +402,15 @@ window.goToStatus = function (status) {
 };
 </script>
 
+
 <!-- 🔥 FIRESTORE EVENTS -->
 <script type="module">
-import { db } from "./firebase/firebase.js";
+    import { db } from "./firebase/firebase.js";
 import { collection, onSnapshot, query, orderBy }
   from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 
 const container = document.getElementById("eventHighlights");
+let eventsPieChart = null;
 const today = new Date().toISOString().split("T")[0];
 
 const q = query(collection(db, "events"), orderBy("date"));
@@ -234,48 +449,206 @@ onSnapshot(q, (snapshot) => {
 
   // 🔥 SHOW "NO EVENTS" CARD IF NOTHING WAS ADDED
   if (!hasVisibleEvent) {
-    container.innerHTML = `
-      <div class="highlight-card no-event">
-        <h4>No Upcoming or Ongoing Events</h4>
-        <p>Please check back later for updates</p>
-      </div>
-    `;
-    return;
-  }
-
-  // smooth auto scroll
-const wrapper = document.querySelector(".highlight-wrapper");
-const track = document.querySelector(".highlight-track");
-
-let speed = 0.5; // smooth speed
-let scrollPos = 0;
-
-function startAutoScroll() {
-  if (!wrapper || !track || track.children.length === 0) return;
-
-  // 🔥 duplicate ONCE before scrolling
-  if (!track.dataset.duplicated) {
-    track.innerHTML += track.innerHTML;
-    track.dataset.duplicated = "true";
-  }
-
-  function scroll() {
-    scrollPos += speed;
-    wrapper.scrollLeft = scrollPos;
-
-    // 🔁 seamless reset
-    if (scrollPos >= track.scrollWidth / 2) {
-      scrollPos = 0;
-      wrapper.scrollLeft = 0;
-    }
-
-    requestAnimationFrame(scroll);
-  }
-
-  scroll();
+  container.innerHTML = `
+    <div class="highlight-card no-event">
+      <h4>No Upcoming or Ongoing Events</h4>
+      <p>Please check back later for updates</p>
+    </div>
+  `;
+  return;
 }
 
-window.addEventListener("load", startAutoScroll);
+if (container.children.length > 1 && !container.dataset.duplicated) {
+  container.innerHTML += container.innerHTML;
+  container.dataset.duplicated = "true";
+}
+  // smooth auto scroll
+// const wrapper = document.querySelector(".highlight-wrapper");
+// const track = document.querySelector(".highlight-track");
+
+// let speed = 0.5;
+// let scrollPos = 0;
+
+// function startAutoScroll() {
+//   if (!wrapper || !track || track.children.length === 0) return;
+
+//   if (!track.dataset.duplicated) {
+//     track.innerHTML += track.innerHTML;
+//     track.dataset.duplicated = "true";
+//   }
+
+//   function scroll() {
+//     scrollPos += speed;
+//     wrapper.scrollLeft = scrollPos;
+
+//     if (scrollPos >= track.scrollWidth / 2) {
+//       scrollPos = 0;
+//       wrapper.scrollLeft = 0;
+//     }
+
+//     requestAnimationFrame(scroll);
+//   }
+
+//   scroll();
+// }
+
+// setTimeout(startAutoScroll, 300);
+});
+
+//live event 
+
+const totalEl = document.getElementById("totalActivities");
+const upcomingEl = document.getElementById("totalUpcoming");
+const ongoingEl = document.getElementById("totalOngoing");
+const completedEl = document.getElementById("totalCompleted");
+
+function getStatus(date) {
+  const today = new Date().toISOString().split("T")[0];
+
+  if (date < today) return "completed";
+  if (date === today) return "ongoing";
+  return "upcoming";
+}
+
+function animateCounter(element, target) {
+  let start = 0;
+  const duration = 1500;
+  const increment = target / (duration / 16);
+
+  function update() {
+    start += increment;
+    if (start < target) {
+      element.textContent = Math.floor(start);
+      requestAnimationFrame(update);
+    } else {
+      element.textContent = target;
+    }
+  }
+
+  update();
+}
+
+onSnapshot(collection(db, "events"), (snapshot) => {
+  let total = 0;
+  let upcoming = 0;
+  let ongoing = 0;
+  let completed = 0;
+
+  snapshot.forEach(doc => {
+    const data = doc.data();
+    if (!data.date) return;
+
+    total++;
+
+    let eventDate;
+
+if (typeof data.date === "string") {
+  eventDate = data.date;
+} else {
+  eventDate = data.date.toDate().toISOString().split("T")[0];
+}
+
+const status = getStatus(eventDate);
+
+    if (status === "upcoming") upcoming++;
+    if (status === "ongoing") ongoing++;
+    if (status === "completed") completed++;
+});
+
+  animateCounter(totalEl, total);
+  animateCounter(upcomingEl, upcoming);
+  animateCounter(ongoingEl, ongoing);
+  animateCounter(completedEl, completed);
+});
+  // animateCounter(completedEl, completed);
+//stats
+// ===== PIE CHART =====
+
+document.addEventListener("DOMContentLoaded", () => {
+
+const canvas = document.getElementById("departmentChart");
+if(!canvas) return;
+
+const ctxDept = canvas.getContext("2d");
+let deptChart;
+
+onSnapshot(collection(db,"events"), (snapshot)=>{
+
+  const deptCounts = {};
+
+  snapshot.forEach(doc=>{
+    const data = doc.data();
+    if(!data.department) return;
+
+    const dept = data.department;
+    deptCounts[dept] = (deptCounts[dept] || 0) + 1;
+  });
+
+  const labels = Object.keys(deptCounts);
+  const values = Object.values(deptCounts);
+
+  if(deptChart) deptChart.destroy();
+
+  deptChart = new Chart(ctxDept,{
+    type:"pie",
+    data:{
+      labels:labels,
+      datasets:[{
+        data:values,
+        backgroundColor:[
+          "#3b82f6","#22c55e","#f59e0b",
+          "#ef4444","#8b5cf6","#14b8a6","#f97316"
+        ]
+      }]
+    },
+    options:{
+      responsive:true,
+      maintainAspectRatio:false,
+      plugins:{ legend:{ position:"bottom" } }
+    }
+  });
+
+});
+
+});
+
+const ctxStatus = document.getElementById("statusChart").getContext("2d");
+let statusChart;
+
+onSnapshot(collection(db,"events"), (snapshot)=>{
+
+  let upcoming = 0, ongoing = 0, completed = 0;
+  const today = new Date().toISOString().split("T")[0];
+
+  snapshot.forEach(doc=>{
+    const data = doc.data();
+    if(!data.date) return;
+
+    let eventDate = (typeof data.date === "string")
+      ? data.date
+      : data.date.toDate().toISOString().split("T")[0];
+
+    if(eventDate > today) upcoming++;
+    else if(eventDate === today) ongoing++;
+    else completed++;
+  });
+
+  if(statusChart) statusChart.destroy();
+
+  statusChart = new Chart(ctxStatus,{
+    type:"pie",
+    data:{
+      labels:["Upcoming","Ongoing","Completed"],
+      datasets:[{
+        data:[upcoming, ongoing, completed],
+        backgroundColor:["#3b82f6","#22c55e","#64748b"]
+      }]
+    },
+    options:{
+      responsive:true,
+      plugins:{ legend:{ position:"bottom" } }
+    }
+  });
 
 });
 

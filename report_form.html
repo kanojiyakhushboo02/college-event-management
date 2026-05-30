@@ -69,11 +69,18 @@ button{
 table{
   width:100%;
   border-collapse:collapse;
+  table-layout: fixed;
 }
 
 td{
   border:1px solid #000;
   padding:8px;
+  word-wrap:break-word
+
+}
+input[type="file"]{
+  width:100%;
+  box-sizing:border-box;
 }
 .header{
   background:#1e40af;
@@ -97,15 +104,58 @@ td{
   cursor:pointer;
   font-size:14px;
 }
+.collapsible-btn{
+  width:100%;
+  text-align:left;
+  background:#1e40af;
+  color:white;
+  border:none;
+  padding:10px;
+  border-radius:6px;
+  font-size:16px;
+  cursor:pointer;
+  margin-top:15px;
+}
 
+.collapsible-content{
+  display:none;
+  padding:15px;
+  border:1px solid #c7d2fe;
+  border-top:none;
+  border-radius:0 0 6px 6px;
+  background:#f8fbff;
+}
+
+.collapsible-btn.active{
+  background:#1d4ed8;
+}
+.back-btn{
+  position:absolute;
+  right:200px;
+  top:14px;
+  background:white;
+  color:#1e40af;
+  border:none;
+  padding:6px 12px;
+  border-radius:6px;
+  cursor:pointer;
+  font-size:14px;
+}
 
 </style>
+<script>
+function goBack(){
+  window.history.back();
+}
+</script>
 </head>
 
 <body>
 
 <div class="header">
   NAAC Activity Report Form
+
+<button class="back-btn" onclick="goBack()">← Back</button>
 
   <button class="nav-btn" onclick="openSaved()">
     Saved Activities
@@ -117,85 +167,101 @@ td{
 <h2>Main Activity</h2>
 
 <label>Department / Committee</label>
+
 <select id="dept">
-  <option value="">-- Select Department --</option>
+<option value="">Select Department / Committee</option>
 
-  <!-- Academic Departments -->
-  <option>Computer Science</option>
-  <option>Information Technology</option>
-  <option>Electronics</option>
-  <option>Mathematics</option>
-  <option>Physics</option>
-  <option>Chemistry</option>
-  <option>Biotechnology</option>
-  <option>Commerce</option>
-  <option>Management Studies</option>
-  <option>Economics</option>
-  <option>English</option>
-  <option>Hindi</option>
-  <option>Political Science</option>
-  <option>History</option>
-  <option>Geography</option>
-  <option>Psychology</option>
-  <option>Sociology</option>
-  <option>Environmental Studies</option>
+<!-- Departments -->
+<optgroup label="Departments">
+<option>Economics</option>
+<option>Sociology</option>
+<option>Psychology</option>
+<option>History</option>
+<option>Child Care</option>
+<option>Commerce</option>
+<option>Accountancy</option>
+<option>Management</option>
+<option>Information and Technology</option>
+<option>Media and Communication</option>
+<option>Hindi</option>
+<option>Marathi</option>
+<option>English</option>
+</optgroup>
 
-  <!-- Administrative & Academic Committees -->
-  <option>IQAC</option>
-  <option>Examination Committee</option>
-  <option>Admission Committee</option>
-  <option>Research & Development Cell</option>
-  <option>Innovation & Incubation Cell</option>
-  <option>Library Committee</option>
-  <option>Placement Cell</option>
-  <option>Alumni Association</option>
-  <option>Student Development Cell</option>
-
-  <!-- Social & Extension Committees -->
-  <option>NSS</option>
-  <option>NCC</option>
-  <option>Women Development Cell</option>
-  <option>Anti-Ragging Committee</option>
-  <option>Grievance Redressal Cell</option>
-  <option>Discipline Committee</option>
-  <option>Cultural Committee</option>
-  <option>Sports Committee</option>
-  <option>Green Campus Committee</option>
+<!-- Committees -->
+<optgroup label="Committees">
+<option>IQAC Committee</option>
+<option>Staff Secretary</option>
+<option>Health Committee</option>
+<option>Magazine and Bulletin Committee</option>
+<option>Student Development Cell</option>
+<option>Website Committee</option>
+<option>RTI Officer - Mr. Kishore Gupte</option>
+<option>Equal Opportunity Cell</option>
+<option>WDC (Women Development Cell)</option>
+<option>Anti-Ragging Cell</option>
+<option>Internal Complaint Committee (ICC)</option>
+<option>Gyaan Daan Committee</option>
+<option>Discipline Committee</option>
+<option>Journal Committee</option>
+<option>Free Ship and Scholarship Committee</option>
+<option>Canteen Committee</option>
+<option>Admission Committee</option>
+<option>Mentor-Mentee Committee</option>
+<option>Environment Cell</option>
+</optgroup>
 
 </select>
-
 
 <label>Name of Activity</label>
-<select id="activityName">
-  <option value="">-- Select Activity --</option>
-  <option>National Seminar</option>
-  <option>International Conference</option>
-  <option>Workshop on AI</option>
-  <option>Faculty Development Program</option>
-  <option>Industrial Visit</option>
-  <option>Skill Development Training</option>
-  <option>Web Development Bootcamp</option>
-  <option>Entrepreneurship Awareness Program</option>
-  <option>Research Paper Presentation</option>
-  <option>Annual Cultural Fest</option>
-</select>
-<!-- <label>Year</label>
-<input> -->
-
-<label>NAAC Criterion No</label>
-<select id="naac">
-  <option value="">-- Select Criterion --</option>
-  <option value="1">1</option>
-  <option value="2">2</option>
-  <option value="3">3</option>
-  <option value="4">4</option>
-  <option value="5">5</option>
-  <option value="6">6</option>
-  <option value="7">7</option>
-</select>
+<input id="activityName">
 
 <label>Year</label>
-<input id="year">
+
+<input 
+id="year"
+type="text"
+placeholder="2025-2026"
+pattern="\d{4}-\d{4}"
+title="Enter year like 2025-2026">
+
+<label>Main NAAC Criterion No *</label>
+<input 
+  type="text"
+  id="naacMain"
+  placeholder="e.g., 1.1.1"
+  oninput="validateCriterion(this,'mainNaacError')"
+  required
+>
+<small id="mainNaacError" style="color:red; display:none;">
+  Invalid format. Use formats like 2 or 1.1 or 1.1.1
+</small>
+
+<br><br>
+
+<label>Sub-Criterion 1 (Optional)</label>
+<input 
+  type="text"
+  id="naacSub1"
+  placeholder="e.g., 2.3"
+  oninput="validateCriterion(this,'subNaacError1')"
+>
+<small id="subNaacError1" style="color:red; display:none;">
+  Invalid format
+</small>
+
+<br><br>
+
+<label>Sub-Criterion 2 (Optional)</label>
+<input 
+  type="text"
+  id="naacSub2"
+  placeholder="e.g., 3"
+  oninput="validateCriterion(this,'subNaacError2')"
+>
+<small id="subNaacError2" style="color:red; display:none;">
+  Invalid format
+</small>
 
 <label>Activity Number</label>
 <input id="activityNo">
@@ -204,7 +270,7 @@ td{
 <input id="coordinator">
 
 <label>Other Staff</label>
-<input id="otherStaff">
+<input id="staff">
 
 <label>Collaboration</label>
 <input id="collab">
@@ -212,40 +278,50 @@ td{
 <label>Funding Agency</label>
 <input id="fund">
 
-
 <label>Nature</label>
 <select id="nature">
-<option>Indoor</option>
-<option>Outdoor</option>
-<option>Online</option>
+  <option value="">Select Nature</option>
+  <option>Indoor</option>
+  <option>Outdoor</option>
+  <option>Online</option>
+  <option>Hybrid</option>
 </select>
 
+
+
 <label>Type of Activity</label>
-<select id="type">
-<option>Seminar</option>
-<option>Conference</option>
-<option>Workshop</option>
-<option>Training</option>
+<select id="type" onchange="toggleOtherInput('type','typeOtherBox')">
+  <option value="">Select Type</option>
+  <option>Seminar</option>
+  <option>Talk</option>
+  <option>Conference</option>
+  <option>Workshop</option>
+  <option>Training</option>
+  <option value="Other">Other</option>
 </select>
+
+<div id="typeOtherBox" style="display:none; margin-top:8px;">
+  <input type="text" id="typeOther" placeholder="Please specify activity type">
+</div>
 
 <!-- MAIN PARTICIPANTS -->
 <label>Total Number of Participants</label>
-<input id="mainTotal">
+<input type="number" id="mainTotal" min="0" step="1" placeholder="Enter total participants">
 
 <label>Students within college</label>
-<input id="mainSW">
+<input type="number"  min="0" step="1" id="mainSW">
 
 <label>Students from other colleges</label>
-<input id="mainSO">
+<input type="number"  min="0" step="1" id="mainSO">
 
 <label>Staff within college</label>
-<input id="mainFW">
+<input type="number"  min="0" step="1" id="mainFW">
 
 <label>Staff from other colleges</label>
-<input id="mainFO">
+<input type="number"  min="0" step="1" id="mainFO">
 
 </div>
-</div>   <!-- end main activity section -->
+  <!-- end main activity section -->
 
 <!-- SUB ACTIVITY SECTION -->
 <div class="section">
@@ -266,9 +342,6 @@ td{
 </div>
 
 
-
-
-
 <!-- PROOFS -->
 <div class="section">
 <h2>Proofs & Documents</h2>
@@ -281,507 +354,32 @@ td{
 </table>
 </div>
 
-<!-- SIGNATURE -->
+
 <!-- SIGNATURE -->
 <div class="section">
 <h2>Signatures & Submission</h2>
 
-<table style="width:100%; border-collapse:collapse;">
-<tr>
-<td style="width:50%; border:1px solid #000; padding:12px;">
-<b>Name of Head / Committee In charge</b><br><br>
-<input type="text" id="headName" style="width:95%;">
+<label>Name of Head / Committee In charge</label>
+<input type="text" id="headName">
 
-</td>
 
-<td style="border:1px solid #000; padding:12px;">
-<b>IQAC Coordinator Signature</b><br><br>
-<input type="file" style="width:auto;"><br><br>
+<label>Date of First Submission</label>
+<input type="date" id="firstDate">
 
-</td>
-</tr>
-</table>
+<label>Date of Re-Submission : 1</label>
+<input type="date" id="reDate1">
 
-<br>
-
-<table style="width:100%; border-collapse:collapse;">
-<tr>
-<td style="border:1px solid #000; padding:10px;">Date of First Submission :</td>
-<td style="border:1px solid #000; padding:10px;">
-<input type="date" id="date1" style="width:200px;">
-</td>
-</tr>
-
-<tr>
-<td style="border:1px solid #000; padding:10px;">Date of Re-Submission : 1</td>
-<td style="border:1px solid #000; padding:10px;">
-<input type="date" id="date2" style="width:200px;">
-</td>
-</tr>
-
-<tr>
-<td style="border:1px solid #000; padding:10px;">Date of Re-Submission : 2</td>
-<td style="border:1px solid #000; padding:10px;">
-<input type="date" id="date3" style="width:200px;">
-</td>
-</tr>
-</table>
+<label>Date of Re-Submission : 2</label>
+<input type="date" id="reDate2">
 
 </div>
-
 
 <!-- SAVE BUTTON -->
 <div class="section" style="text-align:center">
 <button onclick="saveActivity()">Save Activity</button>
 </div>
 
+<script type="module" src="report_form.js"></script>
 
-
-
-
-<script type="module">
-
-  
-
-  import { db, storage } from "./firebase/firebase.js";
-
-import { 
-  collection, 
-  addDoc, 
-  serverTimestamp,
-  doc,
-  getDoc,
-  updateDoc
-} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
-
-import { 
-  ref, 
-  uploadBytes, 
-  getDownloadURL 
-} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-storage.js";
-
-
-window.addSub = function(){
-
-  document.getElementById("subQuestion").style.display="none";
-  document.getElementById("addMoreBox").style.display="block";
-
-  const uid = Date.now();
-
-  const box=document.createElement("div");
-  box.className="sub-box";
-  box.style.position="relative";
-
-  box.innerHTML=`
-<button
-onclick="this.parentElement.remove()"
-style="
-position:absolute;
-top:10px;
-right:10px;
-background:#ef4444;
-color:white;
-border:none;
-padding:4px 10px;
-border-radius:6px;
-font-size:12px;
-cursor:pointer;
-">
-Delete
-</button>
-<h2>Programme</h2> 
-
-<label>Date of Event *</label>
-<input type="date" required>
-
-<label>Title of Session *</label>
-<input required>
-
-<label>Resource Person *</label>
-<input required>
-
-<label>Programme Details *</label>
-<textarea required></textarea>
-
-<label>Outcome *</label>
-<textarea required></textarea>
-
-<h2>Competition</h2>
-
-<label><b>Level of competition</b></label>
-<label><input type="radio" name="level_${uid}" value="Inter-Collegiate"> Inter-Collegiate</label>
-<label><input type="radio" name="level_${uid}" value="Intra-Collegiate"> Intra-Collegiate</label>
-<label><input type="radio" name="level_${uid}" value="Intra-Departmental"> Intra-Departmental</label>
-
-<label><b>Type of competition</b></label>
-<label><input type="radio" name="ctype_${uid}" value="Essay"> Essay</label>
-<label><input type="radio" name="ctype_${uid}" value="Quiz"> Quiz</label>
-<label><input type="radio" name="ctype_${uid}" value="Debate"> Debate</label>
-<label><input type="radio" name="ctype_${uid}" value="Poster"> Poster</label>
-<label><input type="radio" name="ctype_${uid}" value="Painting"> Painting</label>
-<label><input type="radio" name="ctype_${uid}" value="Other"> Any Other</label>
-
-
-<label>Competition Topic</label>
-<input>
-
-<label>Name of the Judges (if any)</label>
-<input>
-
-<h4>Total Number of Participants (Competition)</h4>
-
-<label>Students within college</label>
-<input>
-
-<label>Students from other colleges</label>
-<input>
-
-<label>Staff within college</label>
-<input>
-
-<label>Staff from other colleges</label>
-<input>
-
-<h4>Name of Winners</h4>
-
-<label>First</label>
-<input>
-
-<label>Second</label>
-<input>
-
-<label>Third</label>
-<input>
-
-<h2>Visit</h2>
-
-<label>Visit Type</label>
-<input>
-
-<label>Place Visited</label>
-<input>
-
-<label>Students within college</label>
-<input>
-
-<label>Students from other colleges</label>
-<input>
-
-<label>Staff within college</label>
-<input>
-
-<label>Staff from other colleges</label>
-<input>
-
-<h2>Other Activity</h2>
-
-<label>Description</label>
-<textarea></textarea>
-
-<label>Students within college</label>
-<input>
-
-<label>Students from other colleges</label>
-<input>
-
-<label>Staff within college</label>
-<input>
-
-<label>Staff from other colleges</label>
-<input>
-
-<h2>Proofs & Documents (Sub Activity)</h2>
-
-<table>
-<tr>
-<td>Attendance List</td>
-<td><input type="file"></td>
-</tr>
-
-<tr>
-<td>Certificate</td>
-<td><input type="file"></td>
-</tr>
-
-<tr>
-<td>Geotag Photos</td>
-<td><input type="file"></td>
-</tr>
-
-<tr>
-<td>Poster</td>
-<td><input type="file"></td>
-</tr>
-
-<tr>
-<td>Brochure</td>
-<td><input type="file"></td>
-</tr>
-</table>
-`;
-
-
-document.getElementById("subs").appendChild(box);
-box.scrollIntoView({behavior:"smooth"});
-}
-window.skipSub = function(){
-  document.getElementById("subQuestion").style.display="none";
-};
-
-async function convertFileToWebP(file) {
-  return new Promise((resolve) => {
-
-    if (!file.type.startsWith("image/")) {
-      resolve(file); // If not image, keep original
-      return;
-    }
-
-    const reader = new FileReader();
-    reader.readAsDataURL(file);
-
-    reader.onload = (event) => {
-      const img = new Image();
-      img.src = event.target.result;
-
-      img.onload = () => {
-        const canvas = document.createElement("canvas");
-        const ctx = canvas.getContext("2d");
-
-        const maxWidth = 1024;
-        const scale = maxWidth / img.width;
-
-        canvas.width = maxWidth;
-        canvas.height = img.height * scale;
-
-        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-
-        canvas.toBlob((blob) => {
-          resolve(new File([blob], file.name.replace(/\.\w+$/, ".webp"), {
-            type: "image/webp"
-          }));
-        }, "image/webp", 0.7);
-      };
-    };
-  });
-}
-
-
-document.addEventListener("change", async function(e) {
-  if (e.target.type === "file") {
-
-    const file = e.target.files[0];
-    if (!file) return;
-
-    const compressedFile = await convertFileToWebP(file);
-
-    const dataTransfer = new DataTransfer();
-    dataTransfer.items.add(compressedFile);
-
-    e.target.files = dataTransfer.files;
-
-    console.log("Compressed to WebP:", compressedFile.size / 1024, "KB");
-  }
-});
-
-
-
-window.openSaved = function(){
-  window.location.href = "saved_activities.html";
-}
-
-
-async function loadActivityForEdit(id) {
-
-  const snap = await getDoc(doc(db, "naacActivities", id));
-
-  if (!snap.exists()) return;
-
-  const data = snap.data();
-
-  // Fill main fields
-  document.getElementById("dept").value = data.main.dept || "";
-  document.getElementById("activityName").value = data.main.activity || "";
-  document.getElementById("year").value = data.main.year || "";
-  document.getElementById("naac").value = data.main.naac || "";
-  document.getElementById("activityNo").value = data.main.activityNo || "";
-  document.getElementById("coordinator").value = data.main.coordinator || "";
-  document.getElementById("otherStaff").value = data.main.staff || "";
-  document.getElementById("collab").value = data.main.collab || "";
-  document.getElementById("fund").value = data.main.fund || "";
-  document.getElementById("nature").value = data.main.nature || "";
-  document.getElementById("type").value = data.main.type || "";
-  document.getElementById("mainTotal").value = data.main.mainTotal || "";
-  document.getElementById("mainSW").value = data.main.mainSW || "";
-  document.getElementById("mainSO").value = data.main.mainSO || "";
-  document.getElementById("mainFW").value = data.main.mainFW || "";
-  document.getElementById("mainFO").value = data.main.mainFO || "";
-
-  alert("Editing Mode Activated");
-}
-
-
-
-//trial
-
-window.saveActivity = async function () {
-
-  try {
-
-    const data = {
-      main: {
-  dept: document.getElementById("dept").value,
-  activity: document.getElementById("activityName").value,
-  year: document.getElementById("year").value,
-  naac: document.getElementById("naac").value,
-  activityNo: document.getElementById("activityNo").value,
-  coordinator: document.getElementById("coordinator").value,
-  staff: document.getElementById("otherStaff").value,
-  collab: document.getElementById("collab").value,
-  fund: document.getElementById("fund").value,
-  nature: document.getElementById("nature").value,
-  type: document.getElementById("type").value,
-  mainTotal: document.getElementById("mainTotal").value,
-  mainSW: document.getElementById("mainSW").value,
-  mainSO: document.getElementById("mainSO").value,
-  mainFW: document.getElementById("mainFW").value,
-  mainFO: document.getElementById("mainFO").value,
-}
-,
-
-      subs: [],
-      mainFiles: [],
-      createdAt: serverTimestamp()
-    };
-
-
-    /* ==============================
-       MAIN FILE UPLOAD
-    =============================== */
-
-    const mainSectionFiles = document.querySelectorAll(
-      ".section:nth-of-type(3) input[type='file'], .section:nth-of-type(4) input[type='file']"
-    );
-
-    for (let input of mainSectionFiles) {
-
-      if (input.files.length > 0) {
-
-        const file = input.files[0];
-
-        const storageRef = ref(
-          storage,
-          "naacActivities/main/" + Date.now() + "_" + file.name
-        );
-
-        await uploadBytes(storageRef, file);
-
-        const url = await getDownloadURL(storageRef);
-
-        data.mainFiles.push(url);
-      }
-    }
-
-
-    /* ==============================
-       SUB ACTIVITIES
-    =============================== */
-
-    const subBoxes = document.querySelectorAll(".sub-box");
-
-    for (let box of subBoxes) {
-
-      const inputs = box.querySelectorAll("input");
-      const areas = box.querySelectorAll("textarea");
-
-      let level = "";
-      box.querySelectorAll("input[name^='level_']").forEach(r => {
-        if (r.checked) level = r.value;
-      });
-
-      let ctype = "";
-      box.querySelectorAll("input[name^='ctype_']").forEach(r => {
-        if (r.checked) ctype = r.value;
-      });
-
-      const subData = {
-        date: inputs[0]?.value,
-        title: inputs[1]?.value,
-        resource: inputs[2]?.value,
-        details: areas[0]?.value,
-        outcome: areas[1]?.value,
-        level: level,
-        ctype: ctype,
-        compTopic: inputs[3]?.value,
-        judges: inputs[4]?.value,
-        winners: {
-          first: inputs[9]?.value,
-          second: inputs[10]?.value,
-          third: inputs[11]?.value,
-        },
-        files: []
-      };
-
-
-      /* ---- SUB FILES ---- */
-
-      const subFileInputs = box.querySelectorAll("input[type='file']");
-
-      for (let input of subFileInputs) {
-
-        if (input.files.length > 0) {
-
-          const file = input.files[0];
-
-          const storageRef = ref(
-            storage,
-            "naacActivities/sub/" + Date.now() + "_" + file.name
-          );
-
-          await uploadBytes(storageRef, file);
-
-          const url = await getDownloadURL(storageRef);
-
-          subData.files.push(url);
-        }
-      }
-
-      data.subs.push(subData);
-    }
-
-
-    /* ==============================
-       SAVE TO FIRESTORE
-    =============================== */
-
-   if (editId) {
-
-  await updateDoc(doc(db, "activities", editId), data);
-
-  localStorage.removeItem("editActivityId");
-
-  alert("✅ Activity Updated Successfully!");
-
-} else {
-
-  await addDoc(collection(db, "naacActivities"), data);
-
-  alert("✅ Full Activity Saved Successfully!");
-}
-
-
-    alert("✅ Full Activity Saved Successfully!");
-
-  } catch (error) {
-    console.error(error);
-    alert("❌ Error saving data");
-  }
-
-};
-
-// function openSaved(){
-//   window.location.href = "saved_activities.html";
-// }
-
-</script>
 </body>
 </html>

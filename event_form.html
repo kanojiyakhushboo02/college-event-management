@@ -4,25 +4,34 @@
   <meta charset="UTF-8">
   <title>Add / Edit Event</title>
   <link rel="stylesheet" href="style.css">
+    <style>
+
+    .back-btn{
+  position:absolute;
+  right:50px;
+  top:14px;
+  background:white;
+  color:#1e40af;
+  border:none;
+  padding:6px 12px;
+  border-radius:6px;
+  cursor:pointer;
+  font-size:14px;
+}
+</style>
 </head>
 
-<!-- 🔐 AUTH CHECK -->
-<!-- <script type="module">
-  import { auth } from "./firebase/firebase.js";
-  import { onAuthStateChanged } 
-    from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
-
-  onAuthStateChanged(auth, (user) => {
-    if (!user) {
-      window.location.href = "auth.html";
-    }
-  });
-</script> -->
+<script>
+function goBack(){
+  window.history.back();
+}
+</script>
 
 <body>
 
 <header class="header">
   <h1 class="main-title" id="formTitle">Add New Event</h1>
+  <button class="back-btn" onclick="goBack()">← Back</button>
 </header>
 
 <main class="container">

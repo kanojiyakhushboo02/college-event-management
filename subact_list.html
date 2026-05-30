@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Sub Activities</title>
+
+<style>
+body{
+font-family:Arial;
+background:#f3f4f6;
+margin:0;
+}
+
+h2{
+text-align:center;
+padding:20px;
+}
+
+table{
+width:95%;
+margin:20px auto;
+border-collapse:collapse;
+background:white;
+}
+
+th,td{
+border:1px solid #ccc;
+padding:10px;
+text-align:center;
+}
+
+th{
+background:#1e40af;
+color:white;
+}
+
+button{
+padding:5px 10px;
+border:none;
+border-radius:4px;
+cursor:pointer;
+margin:2px;
+font-size:12px;
+}
+
+.view{background:#2563eb;color:white;}
+.delete{background:#dc2626;color:white;}
+.download{background:#16a34a;color:white;}
+</style>
+
+</head>
+<body>
+
+<h2>Sub Activities</h2>
+
+<table>
+<thead>
+<tr>
+<th>Title</th>
+<th>Date</th>
+<th>Actions</th>
+</tr>
+</thead>
+
+<tbody id="subRows"></tbody>
+
+</table>
+
+<script type="module">
+
+import jsPDF from "https://cdn.jsdelivr.net/npm/jspdf@2.5.1/+esm";
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+
+import { 
+getFirestore,
+doc,
+getDoc,
+updateDoc
+} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+
+const firebaseConfig = {
+apiKey: "AIzaSyApyAk5UTAACZ3DWc36hpXyUSRSbUQN6co",
+authDomain: "college-event-management-9edb5.firebaseapp.com",
+projectId: "college-event-management-9edb5",
+storageBucket: "college-event-management-9edb5.firebasestorage.app",
+messagingSenderId: "621348942920",
+appId: "1:621348942920:web:9b217bc328bdd8a202947d"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+
+const activityDocId =
+localStorage.getItem("activityDocId") ||
+localStorage.getItem("activityId");
+
+if(!activityDocId){
+alert("No Activity Selected");
+window.location.href="saved_activities.html";
+}
+
+
+const docSnap = await getDoc(doc(db,"activities",activityDocId));
+
+if(!docSnap.exists()){
+alert("Activity not found");
+window.location.href="saved_activities.html";
+}
+
+
+const data = docSnap.data();
+const subs = data.subs || [];
+
+let rows = document.getElementById("subRows");
+
+
+if(subs.length===0){
+
+rows.innerHTML=`
+<tr>
+<td colspan="3">No Sub Activities Found</td>
+</tr>
+`;
+
+}
+
+else{
+
+subs.forEach((sub,index)=>{
+
+rows.innerHTML+=`
+
+<tr>
+
+<td>${sub.title || ""}</td>
+
+<td>${sub.date || ""}</td>
+
+<td>
+
+<button class="view" onclick="viewSub(${index})">
+👁 View
+</button>
+
+<button class="delete" onclick="deleteSub('${activityDocId}',${index})">
+Delete
+</button>
+
+<button class="download" onclick="downloadSubPDF(${index})">
+Download
+</button>
+
+</td>
+
+</tr>
+
+`;
+
+});
+
+}
+
+
+/* VIEW */
+
+window.viewSub=function(index){
+
+localStorage.setItem("selectedSubIndex",index);
+
+window.location.href="report_layout.html";
+
+};
+
+
+/* DELETE */
+
+window.downloadSubPDF = function(index){
+
+  // store selected sub activity
+  localStorage.setItem("selectedSubIndex", index);
+
+  // IMPORTANT: keep parent activity id
+  localStorage.setItem("activityDocId", activityDocId);
+
+  // open same report layout page
+  const win = window.open("report_layout.html", "_blank");
+
+  // wait and trigger PDF (same logic as main)
+  setTimeout(() => {
+
+    const element = win.document.getElementById("reportTemplate");
+
+    if(!element){
+      alert("Report not loaded yet");
+      return;
+    }
+
+    win.html2pdf().from(element).set({
+      margin: 0,
+      filename: "Sub_Activity_Report.pdf",
+      image: { type: "jpeg", quality: 1 },
+      html2canvas: { scale: 3, useCORS: true },
+      jsPDF: { unit: "mm", format: "a4", orientation: "portrait" }
+    }).save();
+
+  }, 1200);
+
+};
+
+</script>
+
+</body>
+</html>

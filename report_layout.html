@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+  <title>Activity Report</title>
+
+  <style>
+    @page {
+      size: A4;
+      margin: 8mm;
+    }
+
+    body {
+      font-family: "Times New Roman";
+      font-size: 14.5px;
+      width: 190mm;
+      margin: auto;
+    }
+
+    .header {
+      width: 100%;
+      margin-bottom: 4px;
+    }
+
+   table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 6px;
+}
+    
+td {
+  border: 1.2px solid #000;
+  padding: 6px;
+  vertical-align: top;
+  word-break: break-word;
+}
+
+    
+    .center {
+      text-align: center;
+      font-weight: 700;
+    }
+
+    .circle {
+      text-align: center;
+    }
+
+    p {
+      margin: 4px 0;
+      font-weight: 700;
+    }
+
+    @media print {
+      button {
+        display: none;
+      }
+    }
+  </style>
+  
+</head>
+
+<body>
+  <div id="reportTemplate">
+  
+
+  <!-- PAGE 1 -->
+  <img src="image.jpeg" class="header">
+  <h2 class="center">ACTIVITY REPORT</h2>
+
+  <table>
+    <tr class="rowSmall">
+      <td style="width:40%">Name of the Department / Committee</td>
+      <td id="dept"></td>
+    </tr>
+    <tr class="rowSmall">
+      <td>Name of the Activity</td>
+     <td id="activity"></td>
+    </tr>
+    <tr class="rowSmall">
+      <td>Year</td>
+      <td id="date"></td>
+    </tr>
+  </table>
+
+  <table>
+    <tr class="rowSmall">
+      <td style="width:16%">Date of Event</td>
+<td style="width:17%" id="eventDate"></td>
+     <td style="width:16%">NAAC Criterion No</td>
+<td style="width:17%" id="naac"></td>
+<td style="width:16%">Activity number</td>
+<td style="width:18%" id="activityNo"></td>
+    </tr>
+  </table>
+
+  <table>
+    <tr class="rowSmall">
+      <td>Name of the coordinator</td>
+      <td id="coordinator"></td>
+    </tr>
+    <tr class="rowSmall">
+      <td>Any Other staff members involved in the activity</td>
+      <td id="staff"></td>
+    </tr>
+  </table>
+
+  <table>
+    <tr class="rowSmall">
+      <td>Collaboration if any</td>
+      <td id="collab"></td>
+    </tr>
+    <tr class="rowSmall">
+      <td>Funding Agency if any</td>
+      <td id="fund"></td>
+    </tr>
+  </table>
+
+  <table>
+    <tr class="rowSmall">
+      <td colspan="3">Nature of the activity (Tick the right option)</td>
+     <td class="circle" id="nature_Indoor">Indoor</td>
+<td class="circle" id="nature_Outdoor">Outdoor</td>
+<td class="circle" id="nature_Online">Online</td>
+    </tr>
+  </table>
+
+  <p>1. Programme &nbsp;&nbsp;&nbsp; Other</p>
+
+  <table>
+    <tr class="rowSmall">
+      <td>Type of the activity (Tick the right option)</td>
+      <td id="type_Seminar">Seminar</td>
+<td id="type_Conference">Conference</td>
+<td id="type_Workshop">Workshop</td>
+<td id="type_Training">Training</td>
+    </tr>
+  </table>
+
+  
+   <table>
+<tr class="rowSmall">
+<td>Title of the sessions:</td>
+<td>Name of the resource person with Designation</td>
+</tr>
+
+<tr class="rowMedium">
+<td id="progTitle1"></td>
+<td id="progResource1"></td>
+</tr>
+
+<tr class="rowMedium">
+<td></td>
+<td></td>
+</tr>
+
+<tr class="rowMedium">
+<td></td>
+<td></td>
+</tr>
+
+<tr class="rowMedium">
+<td></td>
+<td></td>
+</tr>
+</table>
+
+  <table>
+    <tr class="rowSmall">
+      <td colspan="4"><b>Total Number of Participants</b></td>
+    </tr>
+    <tr class="rowSmall">
+      <td>Student from within the college</td>
+    <td id="mainSW"></td>
+      <td>Students from other colleges</td>
+     <td id="mainSO"></td>
+    </tr>
+    <tr class="rowSmall">
+      <td>Staff from within the college</td>
+<td id="mainFW"></td>
+<td>Staff from other colleges</td>
+<td id="mainFO"></td>
+    </tr>
+  </table>
+
+  <p>2. Competition</p>
+
+ <!-- Level of Competition -->
+<table>
+<tr>
+<td>Level of Competition</td>
+<td id="level_Inter-Collegiate">Inter-Collegiate</td>
+<td id="level_Intra-Collegiate">Intra-Collegiate</td>
+<td id="level_Intra-Departmental">Intra-Departmental</td>
+</tr>
+</table>
+
+ <table>
+<tr>
+<td>Type of Competition</td>
+<td id="ctype_Essay">Essay</td>
+<td id="ctype_Quiz">Quiz</td>
+<td id="ctype_Debate">Debate</td>
+</tr>
+<tr>
+<td></td>
+<td id="ctype_Poster">Poster</td>
+<td id="ctype_Painting">Painting</td>
+<td id="ctype_Any-Other">Any Other</td>
+</tr>
+</table>
+  <!-- PAGE 2 -->
+  <div style="page-break-before: always;"></div>
+
+  <img src="image.jpeg" class="header">
+
+ <!-- COMPETITION DETAILS -->
+
+<table>
+<tr class="rowSmall">
+<td style="width:50%">Topic of the Competition</td>
+<td id="compTopic"></td>
+</tr>
+<tr class="rowSmall">
+<td>Name of the Judges (if any)</td>
+<td id="judges"></td>
+</tr>
+</table>
+
+<table>
+<tr>
+<td colspan="4"><b>Total Number of Participants</b></td>
+</tr>
+<tr>
+<td>Student from within the college</td>
+<td id="compSW"></td>
+<td>Students from other colleges</td>
+<td id="compSO"></td>
+</tr>
+<tr>
+<td>Staff from within the college</td>
+<td id="compFW"></td>
+<td>Staff from other colleges</td>
+<td id="compFO"></td>
+</tr>
+</table>
+
+<table>
+<tr class="rowSmall">
+<td rowspan="3" style="width:40%">Name of the Winners</td>
+<td style="width:10%">First</td>
+<td id="winner1"></td>
+</tr>
+<tr>
+<td>Second</td>
+<td id="winner2"></td>
+</tr>
+<tr>
+<td>Third</td>
+<td id="winner3"></td>
+</tr>
+</table>
+
+ <p>3. Visit</p>
+
+<table>
+<tr class="rowSmall">
+<td >Field Visit / Industrial Visit</td>
+<td id="visitType"></td>
+</tr>
+<tr class="rowSmall">
+<td>Name of the Place visited</td>
+<td id="visitPlace"></td>
+</tr>
+</table>
+
+<table>
+<tr class="rowSmall">
+<td colspan="4"><b>Total Number of Participants</b></td>
+</tr>
+<tr class="rowSmall">
+<td>Student from within the college</td>
+<td id="visitSW"></td>
+<td>Students from other colleges</td>
+<td id="visitSO"></td>
+</tr>
+<tr class="rowSmall">
+<td>Staff from within the college</td>
+<td id="visitFW"></td>
+<td>Staff from other colleges</td>
+<td id="visitFO"></td>
+</tr>
+</table>
+
+ <p>4. Any Other type of Activities</p>
+
+<table>
+<tr style="height:120px">
+<td id="otherDesc"></td>
+</tr>
+</table>
+
+<table>
+<tr class="rowSmall">
+<td colspan="4"><b>Total Number of Participants</b></td>
+</tr>
+<tr class="rowSmall">
+<td>Student from within the college</td>
+<td id="otherSW"></td>
+<td>Students from other colleges</td>
+<td id="otherSO"></td>
+</tr>
+<tr class="rowSmall">
+<td>Staff from within the college</td>
+<td id="otherFW"></td>
+<td>Staff from other colleges</td>
+<td id="otherFO"></td>
+</tr>
+</table>
+
+  <!-- PAGE 3 -->
+  <div style="page-break-before: always;"></div>
+
+  <img src="image.jpeg" class="header">
+
+  <p>5. Overview</p>
+
+<p>a. Details of Programme</p>
+<table>
+<tr>
+<td id="overviewDetails"></td>
+</tr>
+</table>
+
+<p>b. Objectives of the event</p>
+<table>
+<tr>
+<td id="overviewObjectives"></td>
+</tr>
+</table>
+
+<p>c. Outcome of the event in Bullets</p>
+<table>
+<tr >
+<td id="overviewOutcome"></td>
+</tr>
+</table>
+
+  <!-- PAGE 4 -->
+  <div style="page-break-before: always;"></div>
+
+  <img src="image.jpeg" class="header">
+
+  <p>6. Proofs & Documents Attached (Tick mark the proofs attached):</p>
+
+  <table>
+    <tr class="rowSmall"><td style="width:70%">IQAC Approval form</td><td></td></tr>
+    <tr class="rowSmall"><td>Notice & Letters</td><td></td></tr>
+    <tr class="rowSmall"><td>Attendance list</td><td></td></tr>
+    <tr class="rowSmall"><td>Action geotag photos</td><td></td></tr>
+    <tr class="rowSmall"><td>Feedback form & analysis</td><td></td></tr>
+    <tr class="rowSmall"><td>News clip with details</td><td></td></tr>
+    <tr class="rowSmall"><td>Certificate</td><td></td></tr>
+    <tr class="rowSmall"><td>Letter from the Collaborating Agency</td><td></td></tr>
+    <tr class="rowSmall"><td>Poster</td><td></td></tr>
+    <tr class="rowSmall"><td>Brochure</td><td></td></tr>
+    <tr class="rowSmall"><td>Name of the participants in the competitions</td><td></td></tr>
+  </table>
+
+  <br>
+
+  <table>
+  <tr class="rowSmall">
+    <td style="width:50%">Name of Head / Committee In charge & Signature</td>
+    <td>IQAC Coordinator (Seal & Signature)</td>
+  </tr>
+  <tr style="height:70px">
+    <td id="headNameReport"></td>
+    <td></td>
+  </tr>
+</table>
+
+  <br>
+
+ <table>
+<tr class="rowSmall">
+<td style="width:50%">Date of First Submission :</td>
+<td id="firstDateReport"></td>
+</tr>
+<tr class="rowSmall">
+<td>Date of Re-Submission : 1</td>
+<td id="reDate1Report"></td>
+</tr>
+<tr class="rowSmall">
+<td>Date of Re-Submission : 2</td>
+<td id="reDate2Report"></td>
+</tr>
+</table>
+<div>
+  Email: <span id="teacherEmailReport"></span>
+</div>
+
+  </div>
+
+<script type="module">
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+
+import { 
+getFirestore, 
+doc, 
+getDoc 
+} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+
+const firebaseConfig = {
+apiKey: "AIzaSyApyAk5UTAACZ3DWc36hpXyUSRSbUQN6co",
+authDomain: "college-event-management-9edb5.firebaseapp.com",
+projectId: "college-event-management-9edb5",
+storageBucket: "college-event-management-9edb5.firebasestorage.app",
+messagingSenderId: "621348942920",
+appId: "1:621348942920:web:9b217bc328bdd8a202947d"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+
+const data = JSON.parse(localStorage.getItem("naacActivity"));
+
+const selectedIndex = localStorage.getItem("selectedSubIndex");
+
+if(!data){
+  alert("No report data found");
+  throw "No data";
+}
+
+
+let subs = [];
+
+if(selectedIndex !== null && data.subs && data.subs[selectedIndex]){
+    // show only selected sub activity
+    subs = [ data.subs[selectedIndex] ];
+}else{
+    // show all if opened from main activity
+    subs = data.subs && data.subs.length ? data.subs : [{}];
+}
+
+
+const template = document.getElementById("reportTemplate").innerHTML;
+document.body.innerHTML = ""; // clear everything safely
+
+subs.forEach((sub, index) => {
+
+  const wrapper = document.createElement("div");
+  wrapper.innerHTML = template;
+  document.body.appendChild(wrapper);
+
+  // ===== MAIN DATA =====
+  wrapper.querySelector("#dept").innerText = data.dept || "";
+  wrapper.querySelector("#activity").innerText = data.activity || "";
+  wrapper.querySelector("#date").innerText = data.year || "";
+  let naacText = data.naacMain || "";
+
+if(data.naacSub1) naacText += ", " + data.naacSub1;
+if(data.naacSub2) naacText += ", " + data.naacSub2;
+
+wrapper.querySelector("#naac").innerText = naacText;
+  wrapper.querySelector("#activityNo").innerText = data.activityNo || "";
+  wrapper.querySelector("#coordinator").innerText = data.coordinator || "";
+  wrapper.querySelector("#staff").innerText = data.staff || "";
+  wrapper.querySelector("#collab").innerText = data.collab || "";
+  wrapper.querySelector("#fund").innerText = data.fund || "";
+  wrapper.querySelector("#mainSW").innerText = data.mainSW || "0";
+  wrapper.querySelector("#mainSO").innerText = data.mainSO || "0";
+  wrapper.querySelector("#mainFW").innerText = data.mainFW || "0";
+  wrapper.querySelector("#mainFO").innerText = data.mainFO || "0";
+  wrapper.querySelector("#headNameReport").innerText = data.headName || "";
+  wrapper.querySelector("#firstDateReport").innerText = data.firstDate || "";
+  wrapper.querySelector("#reDate1Report").innerText = data.reDate1 || "";
+  wrapper.querySelector("#reDate2Report").innerText = data.reDate2 || "";
+  wrapper.querySelector("#teacherEmailReport").innerText = data.teacherEmail || "";
+
+  // ===== SUB DATA =====
+  wrapper.querySelector("#eventDate").innerText = sub.date || "";
+  wrapper.querySelector("#progTitle1").innerText = sub.title || "";
+  wrapper.querySelector("#progResource1").innerText = sub.resource || "";
+  wrapper.querySelector("#overviewDetails").innerText = sub.details || "";
+  wrapper.querySelector("#overviewObjectives").innerText = sub.details || "";
+  wrapper.querySelector("#overviewOutcome").innerText = sub.out || "";
+
+  wrapper.querySelector("#compTopic").innerText = sub.compTopic || "";
+  wrapper.querySelector("#judges").innerText = sub.judges || "";
+  wrapper.querySelector("#compSW").innerText = sub.compSW || "0";
+  wrapper.querySelector("#compSO").innerText = sub.compSO || "0";
+  wrapper.querySelector("#compFW").innerText = sub.compFW || "0";
+  wrapper.querySelector("#compFO").innerText = sub.compFO || "0";
+
+  wrapper.querySelector("#winner1").innerText = sub.winner1 || "";
+  wrapper.querySelector("#winner2").innerText = sub.winner2 || "";
+  wrapper.querySelector("#winner3").innerText = sub.winner3 || "";
+
+  wrapper.querySelector("#visitType").innerText = sub.visitType || "";
+  wrapper.querySelector("#visitPlace").innerText = sub.visitPlace || "";
+  wrapper.querySelector("#visitSW").innerText = sub.visitSW || "0";
+  wrapper.querySelector("#visitSO").innerText = sub.visitSO || "0";
+  wrapper.querySelector("#visitFW").innerText = sub.visitFW || "0";
+  wrapper.querySelector("#visitFO").innerText = sub.visitFO || "0";
+
+  wrapper.querySelector("#otherDesc").innerText = sub.desc || "";
+  wrapper.querySelector("#otherSW").innerText = sub.otherSW || "0";
+  wrapper.querySelector("#otherSO").innerText = sub.otherSO || "0";
+  wrapper.querySelector("#otherFW").innerText = sub.otherFW || "0";
+  wrapper.querySelector("#otherFO").innerText = sub.otherFO || "0";
+
+  // ===== RADIO TICKS =====
+  function tick(prefix, value){
+    if(!value) return;
+    let clean = value.replace(/ /g,"-");
+    const el = wrapper.querySelector("#" + prefix + clean);
+    if(el){
+      el.innerText = "◉ " + el.innerText;
+    }
+  }
+
+  tick("nature_", data.nature);
+  tick("type_", data.type);
+  tick("level_", sub.level);
+
+  if(sub.ctype){
+    let label = sub.ctype === "Other" ? "Any Other" : sub.ctype;
+    tick("ctype_", label);
+  }
+
+  if(index !== subs.length - 1){
+  const breakDiv = document.createElement("div");
+  breakDiv.style.pageBreakAfter = "always";
+  document.body.appendChild(breakDiv);
+}
+
+});
+
+setTimeout(() => {
+    window.print();
+}, 500);
+const subIndex = localStorage.getItem("selectedSubIndex");
+
+if(subIndex !== null){
+   const sub = data.subs[subIndex];
+   // print only that one
+}
+</script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+<script>
+function downloadPDF(){
+
+  const element = document.body;
+
+  const opt = {
+    margin: 5,
+    filename: 'NAAC_Activity_Report.pdf',
+    image: { type: 'jpeg', quality: 0.98 },
+    html2canvas: { scale: 2 },
+    jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+  };
+
+  html2pdf().set(opt).from(element).save();
+}
+
+const params = new URLSearchParams(window.location.search);
+
+if(params.get("download") === "true"){
+  setTimeout(()=>{
+    downloadPDF();
+  },1000);
+}
+</script>
+
+</body>
+</html>

@@ -1,236 +1,171 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>Activity List</title>
-  <link rel="stylesheet" href="style.css">
-  <style>
-    .action-buttons {
+<meta charset="UTF-8">
+<title>Activity List</title>
+
+<style>
+body{margin:0;font-family:Arial;background:#eef4ff;}
+
+.topbar{
+  background:#1f3a8a;
+  color:white;
+  padding:15px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.action-buttons{
   display:flex;
   gap:8px;
 }
 
-/* Common button style */
-.action-buttons button {
+.action-buttons button{
   padding:6px 14px;
   border:none;
   border-radius:6px;
-  font-size:13px;
   cursor:pointer;
-  transition:0.2s;
 }
 
-/* View Button */
-.view-btn {
-  background:#2563eb;
-  color:white;
+.view-btn{background:#2563eb;color:white;}
+.edit-btn{background:#f59e0b;color:white;}
+.delete-btn{background:#dc2626;color:white;}
+.locked-btn{background:gray;color:white;}
+
+table{
+  width:100%;
+  border-collapse:collapse;
+  background:white;
 }
 
-.view-btn:hover {
-  background:#1d4ed8;
+th,td{
+  padding:10px;
+  border-bottom:1px solid #ddd;
 }
-
-/* Edit Button */
-.edit-btn {
-  background:#f59e0b;
-  color:white;
-}
-
-.edit-btn:hover {
-  background:#d97706;
-}
-
-/* Delete Button */
-.delete-btn {
-  background:#dc2626;
-  color:white;
-}
-
-.delete-btn:hover {
-  background:#b91c1c;
-}
-
-  </style>
+</style>
 </head>
 
 <body>
 
-<!-- TOP BAR -->
-<div style="background:#1f3a8a;color:white;padding:15px;display:flex;justify-content:space-between;align-items:center;">
-
-  <h2 style="margin:0;">Activity List</h2>
-
-  <div style="display:flex;gap:15px;align-items:center;">
-
-    <!-- SEARCH -->
-    <input type="text" id="searchInput"
-      placeholder="Search activity..."
-      style="padding:6px 12px;border-radius:20px;border:none;">
-
-    <!-- TABS -->
-    <div>
-      <button id="publishedBtn"
-        style="background:white;color:#1f3a8a;border:none;padding:6px 12px;border-radius:20px;">
-        Published
-      </button>
-
-      <button id="draftBtn"
-        style="background:transparent;color:white;border:1px solid white;padding:6px 12px;border-radius:20px;">
-        Drafts
-      </button>
-    </div>
-
-  </div>
+<div class="topbar">
+  <h2>Activity List</h2>
+  <input type="text" id="searchInput" placeholder="Search...">
 </div>
 
-
-<main class="container">
-  <table style="width:100%; border-collapse:collapse;">
-    <thead>
-      <tr style="background:#1f3a8a; color:#fff;">
-        <th style="padding:10px;">Activity Details</th>
-        <th style="padding:10px;">Actions</th>
-      </tr>
-    </thead>
-    <tbody id="activityRows"></tbody>
-  </table>
+<main style="padding:20px;">
+<table>
+<thead>
+<tr style="background:#1f3a8a;color:white;">
+<th>Activity</th>
+<th>Actions</th>
+<th>created By</th>
+</tr>
+</thead>
+<tbody id="activityRows"></tbody>
+</table>
 </main>
 
-<button id="backBtn">⬅</button>
-
-<!-- 🔥 FIREBASE LIST + DELETE SCRIPT -->
 <script type="module">
+
 import { db } from "./firebase/firebase.js";
-import { collection, getDocs, deleteDoc, doc }
-  from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+import { collection,onSnapshot,deleteDoc,doc }
+from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 
-let currentFilter = "published"; // default tab
+let allActivities=[];
 
-let editId = localStorage.getItem("editActivityId");
+function loadActivities(){
 
-if (editId) {
-  loadActivityForEdit(editId);
+  const colRef = collection(db,"activities");
+
+  onSnapshot(colRef,(snapshot)=>{
+
+    allActivities=[];
+    snapshot.forEach(d=>{
+      allActivities.push({id:d.id,...d.data()});
+    });
+
+    renderActivities();
+  });
 }
 
-
-async function loadActivities() {
+function renderActivities(){
 
   const rows = document.getElementById("activityRows");
-  const searchValue = document.getElementById("searchInput").value.toLowerCase();
+  const search = document.getElementById("searchInput").value.toLowerCase();
 
   rows.innerHTML = "";
 
-  const snap = await getDocs(collection(db, "activities"));
+  allActivities.forEach(a => {
 
-  if (snap.empty) {
-    rows.innerHTML = `
-      <tr>
-        <td colspan="2" style="text-align:center;padding:15px;">
-          No activities available
-        </td>
-      </tr>`;
-    return;
-  }
+    const activityName = a.main?.activity || "";
+    const dept = a.main?.dept || "";
+    const year = a.main?.year || "";
+    const status = a.status || "Pending";
 
-  snap.forEach(d => {
-
-    const a = d.data();
-console.log(a);
-
-    // FILTER BY TAB
-  if ((a.status || "published") !== currentFilter) return;
-
-
-    // FILTER BY SEARCH
-    if (searchValue && !a.activity.toLowerCase().includes(searchValue)) return;
+    if (
+  search &&
+  !activityName.toLowerCase().includes(search) &&
+  !dept.toLowerCase().includes(search) &&
+  !year.toLowerCase().includes(search)
+) return;
 
     rows.innerHTML += `
-      <tr>
-        <td style="padding:10px;">
-          <b>${a.activity}</b><br>
-          ${a.dept} (${a.year})
-        </td>
-        <td style="padding:10px;">
-  <div class="action-buttons">
+    <tr>
+      <td>
+        <b>${activityName}</b><br>
+        ${dept} (${year})<br>
+        Status: <b>${status}</b>
+      </td>
+      <td>
+        <div class="action-buttons">
 
-    <button class="view-btn"
-      onclick="view('${d.id}')">
-      View
-    </button>
+          <button class="view-btn"
+            onclick="view('${a.id}')">
+            View
+          </button>
 
-    <button class="edit-btn"
-      onclick="edit('${d.id}')">
-      Edit
-    </button>
+          ${
+            status === "Approved"
+            ? `<button class="locked-btn" disabled>Locked</button>`
+            : `<button class="edit-btn"
+                onclick="edit('${a.id}')">Edit</button>`
+          }
 
-    <button class="delete-btn"
-      onclick="removeActivity('${d.id}')">
-      Delete
-    </button>
+          <button class="delete-btn"
+            onclick="removeActivity('${a.id}')">
+            Delete
+          </button>
 
-  </div>
-</td>
-
-      </tr>`;
+        </div>
+      </td>
+    </tr>
+    `;
   });
-
 }
-document.getElementById("publishedBtn").onclick = () => {
-  currentFilter = "published";
-  document.getElementById("publishedBtn").style.background = "white";
-  document.getElementById("publishedBtn").style.color = "#1f3a8a";
-  document.getElementById("draftBtn").style.background = "transparent";
-  document.getElementById("draftBtn").style.color = "white";
-  loadActivities();
+
+window.view=(id)=>{
+  localStorage.setItem("activityId",id);
+  window.location.href="report_view.html";
 };
 
-document.getElementById("draftBtn").onclick = () => {
-  currentFilter = "draft";
-  document.getElementById("draftBtn").style.background = "white";
-  document.getElementById("draftBtn").style.color = "#1f3a8a";
-  document.getElementById("publishedBtn").style.background = "transparent";
-  document.getElementById("publishedBtn").style.color = "white";
-  loadActivities();
+window.edit=(id)=>{
+  localStorage.setItem("activityId",id);
+  window.location.href="report_form.html";
 };
 
-document.getElementById("searchInput").addEventListener("input", loadActivities);
-
-
-/* VIEW / DOWNLOAD */
-window.view = (id) => {
-  localStorage.setItem("activityId", id);
-  window.location.href = "report_view.html";
+window.removeActivity=async(id)=>{
+  if(!confirm("Delete this activity?")) return;
+  await deleteDoc(doc(db,"activities",id));
 };
 
-window.download = window.view;
 
-//edit
-window.edit = (id) => {
-  localStorage.setItem("activityId", id);
-  window.location.href = "report_form.html";
-};
 
-/* DELETE */
-window.removeActivity = async (id) => {
-  const ok = confirm("Are you sure you want to delete this activity?");
-  if (!ok) return;
-
-  try {
-    await deleteDoc(doc(db, "activities", id));
-    alert("✅ Activity deleted");
-    loadActivities();
-  } catch (err) {
-    alert("❌ Error deleting activity");
-    console.error(err);
-  }
-};
+document.getElementById("searchInput")
+.addEventListener("input",renderActivities);
 
 loadActivities();
-</script>
 
-<script>
-document.getElementById("backBtn").onclick = () => history.back();
 </script>
-
 </body>
 </html>

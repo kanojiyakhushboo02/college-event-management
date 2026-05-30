@@ -18,75 +18,27 @@
   const eventId = localStorage.getItem("eventId");
   const event = events.find(e => e.id == eventId);
 
-  if (!event) {
-    document.getElementById("event-details").innerHTML =
-      "<p><b>Event not found.</b></p>";
-    throw new Error("Event not found");
-  }
-
   let html = `
-    <h2 class="event-title">${event.name}</h2>
-
-    <table class="event-table">
-      <tr>
-        <th>Department</th>
-        <td>${event.department}</td>
-      </tr>
-      <tr>
-        <th>Event Type</th>
-        <td>${event.type}</td>
-      </tr>
-      <tr>
-        <th>Date</th>
-        <td>${event.date}</td>
-      </tr>
-      <tr>
-        <th>Status</th>
-        <td>
-          <span class="badge ${event.status}">
-            ${event.status.toUpperCase()}
-          </span>
-        </td>
-      </tr>
-      <tr>
-        <th>Description</th>
-        <td>${event.description}</td>
-      </tr>
-    </table>
+    <h2>${event.name}</h2>
+    <p><strong>Department:</strong> ${event.department}</p>
+    <p><strong>Type:</strong> ${event.type}</p>
+    <p><strong>Date:</strong> ${event.date}</p>
+    <p>${event.description}</p>
   `;
 
-  /* ===== SUB EVENTS TABLE ===== */
-  if (event.status !== "upcoming" && event.subEvents?.length) {
-    html += `
-      <h3>Sub Events</h3>
-      <table class="subevent-table">
-        <tr>
-          <th>Sr No</th>
-          <th>Sub Event Name</th>
-        </tr>
-    `;
-
-    event.subEvents.forEach((se, i) => {
-      html += `
-        <tr>
-          <td>${i + 1}</td>
-          <td>${se}</td>
-        </tr>
-      `;
+  // ❗ ONLY SHOW SUB EVENTS IF NOT UPCOMING
+  if (event.status !== "upcoming") {
+    html += "<h3>Sub Events</h3><ul>";
+    event.subEvents.forEach(se => {
+      html += `<li>${se}</li>`;
     });
-
-    html += "</table>";
+    html += "</ul>";
   } else {
-    html += `
-      <p><em>Sub-event details will be available once the event starts.</em></p>
-    `;
+    html += "<p><em>Details will be available once the event starts.</em></p>";
   }
 
   document.getElementById("event-details").innerHTML = html;
 </script>
-
-
-
 
 </body>
 </html>
